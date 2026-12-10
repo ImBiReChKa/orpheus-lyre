@@ -1,0 +1,15 @@
+/* layout.css — базовые стили для десктопа */
+
+.strlens { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; transform: translateX(-50%); border-radius: 50%; pointer-events: none; opacity: 0; }
+
+.phframe { background-color: #4A0B10 !important; background-image: url("../images/ornament.svg") !important; background-size: 60px 60px !important; box-shadow: inset 0 0 0 3px #F5C04A; }
+
+.phframe img.phmain { filter: drop-shadow(0 0 0 #FBF1E3); }
+
+.sbtn { transition: transform .15s ease, box-shadow .15s ease; box-shadow: 4px 4px 0 #2A0709; }
+
+.sbtn:hover, .sbtn:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #F5C04A; }
+
+.sbtn:hover .sarr, .sbtn:focus-visible .sarr { background: #8E141B !important; color: #FBF1E3 !important; }
+
+.sbtn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #2A0709; }

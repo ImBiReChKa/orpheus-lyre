@@ -1,0 +1,21 @@
+/* animation.css — анимации */
+
+@keyframes strJit { 0% { transform: translateX(calc(-50% + 5px)); } 6% { transform: translateX(calc(-50% - 5px)); } 12% { transform: translateX(calc(-50% + 4px)); } 18% { transform: translateX(calc(-50% - 4px)); } 26% { transform: translateX(calc(-50% + 3px)); } 34% { transform: translateX(calc(-50% - 3px)); } 44% { transform: translateX(calc(-50% + 2px)); } 54% { transform: translateX(calc(-50% - 2px)); } 66% { transform: translateX(calc(-50% + 1px)); } 80% { transform: translateX(calc(-50% - 1px)); } 100% { transform: translateX(-50%); } }
+
+@keyframes strLens { 0% { width: 22px; opacity: 0.75; } 30% { width: 14px; opacity: 0.55; } 100% { width: 2px; opacity: 0; } }
+
+@keyframes strJitLoop { 0%, 100% { transform: translateX(calc(-50% + 1.5px)); } 50% { transform: translateX(calc(-50% - 1.5px)); } }
+
+@keyframes strLensLoop { 0%, 100% { width: 9px; opacity: 0.35; } 50% { width: 5px; opacity: 0.2; } }
+
+.str-pluck .strline { animation: strJit 0.9s cubic-bezier(.2,.6,.4,1) both; }
+
+.str-pluck .strlens { animation: strLens 0.9s ease-out both; }
+
+.str-ring .strline { animation: strJitLoop 0.09s linear infinite; }
+
+.str-ring .strlens { animation: strLensLoop 0.18s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) { .str-pluck .strline, .str-ring .strline, .str-pluck .strlens, .str-ring .strlens { animation: none; } }
+
+@keyframes vPulse{from{transform:scale(.7);opacity:.9}to{transform:scale(1.9);opacity:0}}
