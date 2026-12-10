@@ -4,11 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Лира Орфея — по следам Орфея в Болгарии</title>
+<meta name="claude:search" content="Интерактивный туристический маршрут по Болгарии по мотивам мифа об Орфее. Посетитель трогает струны вышитой лиры, слышит фразы гайды и кавала и переходит к местам на нарисованной от руки карте с легендами, галереей и подробностями. Красно-кремовое оформление с болгарской вышивкой и двумя финалами мифа.">
 <meta name="description" content="Интерактивный туристический маршрут по Болгарии по мотивам мифа об Орфее: лира, карта, легенды и музыка гайды и кавала.">
 <link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&amp;family=Philosopher:ital,wght@0,400;0,700;1,400&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;family=Amatic+SC:wght@400;700&amp;family=Alegreya+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 @keyframes vPulse{from{transform:scale(.7);opacity:.9}to{transform:scale(1.9);opacity:0}}
+
+@media (max-width: 700px) {
+  .mini, .compass { display: none !important; }
+  .reglab { font-size: 15px !important; }
+  .olab, .slab { font-size: 16px !important; }
+  .mlab { font-size: 22px !important; padding: 0 10px !important; }
+  .side { flex: 1 1 100% !important; max-width: none !important; flex-direction: row !important; overflow-x: auto; border-right: 0 !important; border-bottom: 3px solid #FBF1E3; padding: 12px 14px !important; gap: 6px !important; }
+  .side > p { display: none; }
+  .side > button { flex: 0 0 auto; margin-bottom: 0 !important; }
+  h1 { font-size: 40px !important; }
+}
 </style>
 </head>
 <body>
@@ -120,7 +132,7 @@ body{margin:0}
 <sc-if value="{{onPlace}}" hint-placeholder-val="{{ false }}">
 <div style="flex: 1 1 auto; width: 100%; display: flex; flex-wrap: wrap; align-items: stretch">
 
-<nav aria-label="Главы мифа" style="flex: 1 1 220px; max-width: 260px; background: #6E0E14; padding: 24px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; border-right: 3px solid #FBF1E3">
+<nav class="side" aria-label="Главы мифа" style="flex: 1 1 220px; max-width: 260px; background: #6E0E14; padding: 24px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; border-right: 3px solid #FBF1E3">
 <button onClick="{{toLyre}}" style="display: flex; align-items: center; gap: 8px; min-height: 46px; margin-bottom: 14px; padding: 0 14px; border: 2px solid #FBF1E3; border-radius: 0; background: transparent; color: #FBF1E3; font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
 К лире
@@ -165,28 +177,28 @@ body{margin:0}
 <span style="position: absolute; left: {{lab.lx}}; top: {{lab.ty}}; transform: translate(-50%, -50%) rotate(-8deg); font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 24px; color: #FBF1E3; white-space: nowrap">~ {{lab.text}} ~</span>
 </sc-for>
 <sc-for list="{{mapLabels}}" as="lab" hint-placeholder-count="3">
-<span style="position: absolute; left: {{lab.lx}}; top: {{lab.ty}}; transform: translate(-50%, -50%); font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 26px; letter-spacing: 0.14em; color: #FBF1E3; white-space: nowrap; border-bottom: 2px solid #FBF1E3; line-height: 1">{{lab.text}}</span>
+<span class="reglab" style="position: absolute; left: {{lab.lx}}; top: {{lab.ty}}; transform: translate(-50%, -50%); font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 26px; letter-spacing: 0.14em; color: #FBF1E3; white-space: nowrap; border-bottom: 2px solid #FBF1E3; line-height: 1">{{lab.text}}</span>
 </sc-for>
 <sc-for list="{{others}}" as="o" hint-placeholder-count="2">
 <button onClick="{{o.go}}" aria-label="{{o.ariaLabel}}" style="position: absolute; left: {{o.lx}}; top: {{o.ty}}; transform: translate(-50%, -50%); width: 44px; height: 44px; padding: 0; border: none; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
 <span style="display: block; width: 12px; height: 12px; border-radius: 50%; border: 3px solid #FBF1E3; background: #8E141B"></span>
-<span style="position: absolute; left: 34px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 24px; color: #FBF1E3">{{o.short}}</span>
+<span style="position: absolute; left: 34px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 24px; color: #FBF1E3" class="olab">{{o.short}}</span>
 </button>
 </sc-for>
 <sc-for list="{{sights}}" as="s" hint-placeholder-count="2">
 <button onClick="{{s.open}}" aria-label="{{s.aria}}" style="position: absolute; left: {{s.lx}}; top: {{s.ty}}; transform: translate(-50%, -50%); width: 44px; height: 44px; padding: 0; border: 2px solid #5E0F14; border-radius: 50%; background: #FBF1E3; color: #5E0F14; display: flex; align-items: center; justify-content: center; cursor: pointer">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.icon}}"></path></svg>
-<span style="position: absolute; {{s.side}}: 50px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 24px; color: #FBF1E3; background: #5E0F14; padding: 0 10px; border: 1.5px dashed #FBF1E3">{{s.n}}. {{s.name}}</span>
+<span style="position: absolute; {{s.side}}: 50px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 24px; color: #FBF1E3; background: #5E0F14; padding: 0 10px; border: 1.5px dashed #FBF1E3" class="slab">{{s.n}}. {{s.name}}</span>
 </button>
 </sc-for>
 <span style="pointer-events: none; position: absolute; left: {{mainLx}}; top: {{mainTy}}; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 3px solid #FBF1E3; box-sizing: border-box; animation: vPulse 2.2s ease-out infinite"></span>
 <span style="pointer-events: none; position: absolute; left: {{mainLx}}; top: {{mainTy}}; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; background: #F5C04A; border: 5px solid #FBF1E3; box-sizing: border-box"></span>
-<span style="pointer-events: none; position: absolute; left: {{mainLx}}; top: {{mainTy}}; transform: translate(-50%, calc(-100% - 30px)); white-space: nowrap; background: #FBF1E3; color: #5E0F14; padding: 2px 16px 0; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 34px; letter-spacing: 0.08em">{{cur.short}}</span>
-<div style="position: absolute; right: 16px; top: 16px; width: 76px; height: 76px; color: #FBF1E3" aria-hidden="true">
+<span style="pointer-events: none; position: absolute; left: {{mainLx}}; top: {{mainTy}}; transform: translate(-50%, calc(-100% - 30px)); white-space: nowrap; background: #FBF1E3; color: #5E0F14; padding: 2px 16px 0; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 34px; letter-spacing: 0.08em" class="mlab">{{cur.short}}</span>
+<div class="compass" style="position: absolute; right: 16px; top: 16px; width: 76px; height: 76px; color: #FBF1E3" aria-hidden="true">
 <svg width="76" height="76" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="38" cy="40" r="22"></circle><path d="M38 12v56M10 40h56"></path><path d="M38 12l-6 14h12z" fill="currentColor"></path></svg>
 <span style="position: absolute; left: 50%; top: -12px; transform: translateX(-50%); font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 22px; color: #FBF1E3">С</span>
 </div>
-<div style="position: absolute; left: 16px; top: 16px; width: 168px; padding: 8px 8px 6px; background: #5E0F14; border: 2px solid #FBF1E3">
+<div class="mini" style="position: absolute; left: 16px; top: 16px; width: 168px; padding: 8px 8px 6px; background: #5E0F14; border: 2px solid #FBF1E3">
 <svg viewBox="0 0 600 400" width="150" height="100" style="display: block" aria-hidden="true"><path d="{{borderD}}" fill="#8E141B" stroke="#FBF1E3" stroke-width="6" stroke-linejoin="round"></path><polyline points="233,273 295,212 252,299 198,345 290,332 309,351" fill="none" stroke="#F5C04A" stroke-width="7"></polyline><rect x="{{vbx}}" y="{{vby}}" width="170" height="113.33" fill="none" stroke="#FBF1E3" stroke-width="7" stroke-dasharray="14 10"></rect></svg>
 <p style="margin: 2px 0 0; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 20px; color: #FBF1E3">Вся Болгария</p>
 </div>
