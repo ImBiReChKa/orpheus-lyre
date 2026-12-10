@@ -12,14 +12,18 @@ body{margin:0}
 @keyframes vPulse{from{transform:scale(.7);opacity:.9}to{transform:scale(1.9);opacity:0}}
 
 @media (max-width: 700px) {
-  .mini, .compass { display: none !important; }
-  .reglab { font-size: 15px !important; }
-  .olab, .slab { font-size: 16px !important; }
+  .mini, .compass, .reglab, .rivlab, .olab, .slab { display: none !important; }
   .mlab { font-size: 22px !important; padding: 0 10px !important; }
-  .side { flex: 1 1 100% !important; max-width: none !important; flex-direction: row !important; overflow-x: auto; border-right: 0 !important; border-bottom: 3px solid #FBF1E3; padding: 12px 14px !important; gap: 6px !important; }
+  h1 { font-size: 34px !important; overflow-wrap: anywhere; }
+  .placewrap { flex-direction: column !important; flex-wrap: nowrap !important; }
+  .placemain { display: contents !important; }
+  .pmap { order: 1; margin: 16px 16px 0; }
+  .side { order: 2; flex: 0 0 auto !important; max-width: none !important; flex-direction: row !important; overflow-x: auto; border-right: 0 !important; border-top: 3px solid #FBF1E3; border-bottom: 3px solid #FBF1E3; padding: 12px 14px !important; gap: 6px !important; margin-top: 16px; }
   .side > p { display: none; }
   .side > button { flex: 0 0 auto; margin-bottom: 0 !important; }
-  h1 { font-size: 40px !important; }
+  .phead { order: 3; margin: 22px 16px 0; }
+  .pgal { order: 4; margin: 26px 16px 0; }
+  .prow { order: 5; margin: 26px 16px 32px; }
 }
 </style>
 </head>
@@ -130,7 +134,7 @@ body{margin:0}
 </sc-if>
 
 <sc-if value="{{onPlace}}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 auto; width: 100%; display: flex; flex-wrap: wrap; align-items: stretch">
+<div class="placewrap" style="flex: 1 1 auto; width: 100%; display: flex; flex-wrap: wrap; align-items: stretch">
 
 <nav class="side" aria-label="Главы мифа" style="flex: 1 1 220px; max-width: 260px; background: #6E0E14; padding: 24px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; border-right: 3px solid #FBF1E3">
 <button onClick="{{toLyre}}" style="display: flex; align-items: center; gap: 8px; min-height: 46px; margin-bottom: 14px; padding: 0 14px; border: 2px solid #FBF1E3; border-radius: 0; background: transparent; color: #FBF1E3; font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">
@@ -146,8 +150,8 @@ body{margin:0}
 </sc-for>
 </nav>
 
-<div style="flex: 999 1 640px; min-width: 0; padding: 26px 36px 34px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div class="placemain" style="flex: 999 1 640px; min-width: 0; padding: 26px 36px 34px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div class="phead" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
 <div style="min-width: 0">
 <p style="margin: 0 0 8px; font-size: 14px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: #FFD9B8">Глава {{cur.roman}} · {{cur.mood}} · нота {{cur.note}}</p>
 <h1 style="margin: 0; font-family: 'Ruslan Display', serif; font-weight: 400; font-size: 52px; line-height: 1.05; color: #FBF1E3">{{cur.name}}</h1>
@@ -156,7 +160,7 @@ body{margin:0}
 <button onClick="{{goNext}}" style="display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px 0 20px; border: none; border-radius: 0; background: #FBF1E3; color: #8E141B; font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Дальше: {{nextName}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
 </div>
 
-<div style="padding: 10px; background: #FBF1E3">
+<div class="pmap" style="padding: 10px; background: #FBF1E3">
 <div style="width: 100%; position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #5E0F14">
 <svg viewBox="{{vb}}" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
 <defs><pattern id="chalkSpeck" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="2" r="0.22" fill="#FBF1E3" opacity="0.55"></circle><circle cx="5" cy="5.5" r="0.18" fill="#FBF1E3" opacity="0.4"></circle><circle cx="4" cy="1" r="0.12" fill="#FBF1E3" opacity="0.35"></circle></pattern></defs>
@@ -174,7 +178,7 @@ body{margin:0}
 <line x1="290" y1="332" x2="309" y2="351" stroke="#F5C04A" stroke-width="4" stroke-linecap="round" stroke-dasharray="{{dash5}}" stroke-opacity="{{seg5}}" vector-effect="non-scaling-stroke"></line>
 <rect x="-100" y="-100" width="800" height="600" fill="url(#chalkSpeck)"></rect></svg>
 <sc-for list="{{riverLabels}}" as="lab" hint-placeholder-count="2">
-<span style="position: absolute; left: {{lab.lx}}; top: {{lab.ty}}; transform: translate(-50%, -50%) rotate(-8deg); font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 24px; color: #FBF1E3; white-space: nowrap">~ {{lab.text}} ~</span>
+<span class="rivlab" style="position: absolute; left: {{lab.lx}}; top: {{lab.ty}}; transform: translate(-50%, -50%) rotate(-8deg); font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 24px; color: #FBF1E3; white-space: nowrap">~ {{lab.text}} ~</span>
 </sc-for>
 <sc-for list="{{mapLabels}}" as="lab" hint-placeholder-count="3">
 <span class="reglab" style="position: absolute; left: {{lab.lx}}; top: {{lab.ty}}; transform: translate(-50%, -50%); font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 26px; letter-spacing: 0.14em; color: #FBF1E3; white-space: nowrap; border-bottom: 2px solid #FBF1E3; line-height: 1">{{lab.text}}</span>
@@ -205,7 +209,7 @@ body{margin:0}
 </div>
 </div>
 
-<section aria-label="Галерея">
+<section class="pgal" aria-label="Галерея">
 <p style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #FFD9B8">Галерея · {{cur.short}} и окрестности</p>
 <div style="position: relative; aspect-ratio: 21 / 9; background: #FBF1E3; color: #8E141B; border-radius: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
 <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{gs.icon}}"></path></svg>
@@ -226,7 +230,7 @@ body{margin:0}
 </div>
 </div>
 </section>
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div class="prow" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 <div style="flex: 1 1 380px; min-width: 0; border: 2px solid #FBF1E3; padding: 22px 24px; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #FFD9B8">Что происходит по мифу</p>
 <p style="font-family: 'Lora', serif; margin: 0; font-size: 19px; line-height: 1.6">{{cur.myth}}</p>
