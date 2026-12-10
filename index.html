@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лира Орфея — по следам Орфея в Болгарии</title>
+<meta name="description" content="Интерактивный туристический маршрут по Болгарии по мотивам мифа об Орфее: лира, карта, легенды и музыка гайды и кавала.">
+<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&amp;family=Philosopher:ital,wght@0,400;0,700;1,400&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;family=Amatic+SC:wght@400;700&amp;family=Alegreya+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes vPulse{from{transform:scale(.7);opacity:.9}to{transform:scale(1.9);opacity:0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="app-template">
+<div style="position: relative; min-height: 900px; background: #8E141B; color: #FFF8EE; font-family: 'Alegreya Sans', system-ui, sans-serif; display: flex; flex-direction: column">
+<div style="flex: none; background: #6E0E14; border-bottom: 3px solid #FBF1E3; padding: 6px 0"><svg width="100%" height="24" style="display: block" aria-hidden="true"><defs><pattern id="rPixTop" width="48" height="24" patternUnits="userSpaceOnUse"><rect x="9" y="0" width="3" height="3" fill="#FBF1E3"></rect><rect x="33" y="0" width="3" height="3" fill="#E0343E"></rect><rect x="6" y="3" width="3" height="3" fill="#FBF1E3"></rect><rect x="9" y="3" width="3" height="3" fill="#2A0709"></rect><rect x="12" y="3" width="3" height="3" fill="#FBF1E3"></rect><rect x="30" y="3" width="3" height="3" fill="#E0343E"></rect><rect x="33" y="3" width="3" height="3" fill="#E0343E"></rect><rect x="36" y="3" width="3" height="3" fill="#E0343E"></rect><rect x="3" y="6" width="3" height="3" fill="#FBF1E3"></rect><rect x="6" y="6" width="3" height="3" fill="#2A0709"></rect><rect x="12" y="6" width="3" height="3" fill="#2A0709"></rect><rect x="15" y="6" width="3" height="3" fill="#FBF1E3"></rect><rect x="33" y="6" width="3" height="3" fill="#E0343E"></rect><rect x="0" y="9" width="3" height="3" fill="#FBF1E3"></rect><rect x="3" y="9" width="3" height="3" fill="#2A0709"></rect><rect x="9" y="9" width="3" height="3" fill="#E0343E"></rect><rect x="15" y="9" width="3" height="3" fill="#2A0709"></rect><rect x="18" y="9" width="3" height="3" fill="#FBF1E3"></rect><rect x="3" y="12" width="3" height="3" fill="#FBF1E3"></rect><rect x="6" y="12" width="3" height="3" fill="#2A0709"></rect><rect x="12" y="12" width="3" height="3" fill="#2A0709"></rect><rect x="15" y="12" width="3" height="3" fill="#FBF1E3"></rect><rect x="33" y="12" width="3" height="3" fill="#E0343E"></rect><rect x="6" y="15" width="3" height="3" fill="#FBF1E3"></rect><rect x="9" y="15" width="3" height="3" fill="#2A0709"></rect><rect x="12" y="15" width="3" height="3" fill="#FBF1E3"></rect><rect x="30" y="15" width="3" height="3" fill="#E0343E"></rect><rect x="33" y="15" width="3" height="3" fill="#E0343E"></rect><rect x="36" y="15" width="3" height="3" fill="#E0343E"></rect><rect x="9" y="18" width="3" height="3" fill="#FBF1E3"></rect><rect x="33" y="18" width="3" height="3" fill="#E0343E"></rect></pattern></defs><rect width="100%" height="24" fill="url(#rPixTop)"></rect></svg></div>
+
+<sc-if value="{{onLyre}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1 1 auto; width: 100%; max-width: 1100px; margin: 0 auto; padding: 30px 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
+<p style="margin: 0; font-size: 14px; font-weight: 800; letter-spacing: 0.26em; text-transform: uppercase; color: #FFD9B8">Фракия · Родопы · Болгария</p>
+<div style="display: flex; align-items: center; justify-content: center; gap: 22px">
+<svg width="54" height="30" viewBox="0 0 18 10" aria-hidden="true"><path d="M4 0h2v2H4zM2 2h2v2H2zM6 2h2v2H6zM0 4h2v2H0zM4 4h2v2H4zM8 4h2v2H8zM2 6h2v2H2zM6 6h2v2H6zM4 8h2v2H4zM12 4h2v2h-2zM16 4h2v2h-2zM14 2h2v2h-2zM14 6h2v2h-2z" fill="#FBF1E3"></path></svg>
+<h1 style="margin: 0; font-family: 'Ruslan Display', serif; font-weight: 400; font-size: 76px; line-height: 1; color: #FBF1E3">Лира Орфея</h1>
+<svg width="54" height="30" viewBox="0 0 18 10" aria-hidden="true" style="transform: scaleX(-1)"><path d="M4 0h2v2H4zM2 2h2v2H2zM6 2h2v2H6zM0 4h2v2H0zM4 4h2v2H4zM8 4h2v2H8zM2 6h2v2H2zM6 6h2v2H6zM4 8h2v2H4zM12 4h2v2h-2zM16 4h2v2h-2zM14 2h2v2h-2zM14 6h2v2h-2z" fill="#FBF1E3"></path></svg>
+</div>
+<p style="margin: 0; max-width: 620px; font-size: 19px; line-height: 1.55; color: #F6DCD3">Греки воспели Орфея, но родился он на болгарской земле. Шесть струн — шесть глав мифа. Тронь струну, и она отведёт тебя туда, где это случилось.</p>
+
+<div style="position: relative; width: 100%; max-width: 470px; aspect-ratio: 560 / 600">
+<svg viewBox="0 0 560 600" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+<path d="M60 20h20v20h-20zM60 180h20v20h-20zM60 200h20v20h-20zM60 220h20v20h-20zM60 240h20v20h-20zM60 260h20v20h-20zM60 280h20v20h-20zM60 300h20v20h-20zM60 320h20v20h-20zM60 340h20v20h-20zM60 360h20v20h-20zM60 380h20v20h-20zM60 400h20v20h-20zM80 0h20v20h-20zM80 120h20v20h-20zM80 140h20v20h-20zM80 160h20v20h-20zM80 180h20v20h-20zM80 200h20v20h-20zM80 220h20v20h-20zM80 240h20v20h-20zM80 260h20v20h-20zM80 280h20v20h-20zM80 300h20v20h-20zM80 320h20v20h-20zM80 340h20v20h-20zM80 360h20v20h-20zM80 380h20v20h-20zM80 400h20v20h-20zM80 420h20v20h-20zM80 440h20v20h-20zM80 460h20v20h-20zM100 0h20v20h-20zM100 20h20v20h-20zM100 80h20v20h-20zM100 100h20v20h-20zM100 120h20v20h-20zM100 140h20v20h-20zM100 160h20v20h-20zM100 180h20v20h-20zM100 400h20v20h-20zM100 420h20v20h-20zM100 440h20v20h-20zM100 460h20v20h-20zM100 480h20v20h-20zM100 500h20v20h-20zM120 40h20v20h-20zM120 60h20v20h-20zM120 80h20v20h-20zM120 100h20v20h-20zM120 120h20v20h-20zM120 460h20v20h-20zM120 480h20v20h-20zM120 500h20v20h-20zM120 520h20v20h-20zM120 540h20v20h-20zM120 560h20v20h-20zM140 40h20v20h-20zM140 60h20v20h-20zM140 100h20v20h-20zM140 120h20v20h-20zM140 520h20v20h-20zM140 540h20v20h-20zM140 560h20v20h-20zM160 100h20v20h-20zM160 120h20v20h-20zM160 520h20v20h-20zM160 540h20v20h-20zM160 560h20v20h-20zM180 100h20v20h-20zM180 120h20v20h-20zM180 520h20v20h-20zM180 540h20v20h-20zM180 560h20v20h-20zM200 100h20v20h-20zM200 120h20v20h-20zM200 520h20v20h-20zM200 540h20v20h-20zM200 560h20v20h-20zM220 100h20v20h-20zM220 120h20v20h-20zM220 520h20v20h-20zM220 540h20v20h-20zM220 560h20v20h-20zM240 100h20v20h-20zM240 120h20v20h-20zM240 520h20v20h-20zM240 540h20v20h-20zM240 560h20v20h-20zM260 100h20v20h-20zM260 120h20v20h-20zM260 520h20v20h-20zM260 540h20v20h-20zM260 560h20v20h-20zM280 100h20v20h-20zM280 120h20v20h-20zM280 520h20v20h-20zM280 540h20v20h-20zM280 560h20v20h-20zM300 100h20v20h-20zM300 120h20v20h-20zM300 520h20v20h-20zM300 540h20v20h-20zM300 560h20v20h-20zM320 100h20v20h-20zM320 120h20v20h-20zM320 520h20v20h-20zM320 540h20v20h-20zM320 560h20v20h-20zM340 100h20v20h-20zM340 120h20v20h-20zM340 520h20v20h-20zM340 540h20v20h-20zM340 560h20v20h-20zM360 100h20v20h-20zM360 120h20v20h-20zM360 520h20v20h-20zM360 540h20v20h-20zM360 560h20v20h-20zM380 100h20v20h-20zM380 120h20v20h-20zM380 520h20v20h-20zM380 540h20v20h-20zM380 560h20v20h-20zM400 40h20v20h-20zM400 60h20v20h-20zM400 100h20v20h-20zM400 120h20v20h-20zM400 520h20v20h-20zM400 540h20v20h-20zM400 560h20v20h-20zM420 40h20v20h-20zM420 60h20v20h-20zM420 80h20v20h-20zM420 100h20v20h-20zM420 120h20v20h-20zM420 460h20v20h-20zM420 480h20v20h-20zM420 500h20v20h-20zM420 520h20v20h-20zM420 540h20v20h-20zM420 560h20v20h-20zM440 0h20v20h-20zM440 20h20v20h-20zM440 80h20v20h-20zM440 100h20v20h-20zM440 120h20v20h-20zM440 140h20v20h-20zM440 160h20v20h-20zM440 180h20v20h-20zM440 400h20v20h-20zM440 420h20v20h-20zM440 440h20v20h-20zM440 460h20v20h-20zM440 480h20v20h-20zM440 500h20v20h-20zM460 0h20v20h-20zM460 120h20v20h-20zM460 140h20v20h-20zM460 160h20v20h-20zM460 180h20v20h-20zM460 200h20v20h-20zM460 220h20v20h-20zM460 240h20v20h-20zM460 260h20v20h-20zM460 280h20v20h-20zM460 300h20v20h-20zM460 320h20v20h-20zM460 340h20v20h-20zM460 360h20v20h-20zM460 380h20v20h-20zM460 400h20v20h-20zM460 420h20v20h-20zM460 440h20v20h-20zM460 460h20v20h-20zM480 20h20v20h-20zM480 180h20v20h-20zM480 200h20v20h-20zM480 220h20v20h-20zM480 240h20v20h-20zM480 260h20v20h-20zM480 280h20v20h-20zM480 300h20v20h-20zM480 320h20v20h-20zM480 340h20v20h-20zM480 360h20v20h-20zM480 380h20v20h-20zM480 400h20v20h-20z" fill="#FBF1E3"></path>
+<path d="M166 546h8v8h-8zM226 546h8v8h-8zM286 546h8v8h-8zM346 546h8v8h-8zM406 546h8v8h-8z" fill="#8E141B"></path>
+</svg>
+<sc-for list="{{places}}" as="item" hint-placeholder-count="6">
+<button onClick="{{item.go}}" aria-label="{{item.ariaLabel}}" style="position: absolute; left: {{item.slx}}; top: 21%; height: 64%; width: 50px; transform: translateX(-50%); padding: 0; border: none; background: transparent; cursor: pointer">
+<span style="position: absolute; left: 50%; top: 0; bottom: 0; width: {{item.strWidth}}; transform: translateX(-50%); background: {{item.strColor}}"></span>
+<span style="position: absolute; left: 50%; top: {{item.pitchTop}}; width: 16px; height: 16px; transform: translate(-50%, -50%); background: {{item.pitchBg}}; border: 3px solid #FBF1E3; box-sizing: border-box"></span>
+</button>
+</sc-for>
+</div>
+
+
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px">
+<button onClick="{{playSong}}" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px 0 18px; border: 2px solid #FBF1E3; border-radius: 0; background: {{songBtnBg}}; color: {{songBtnColor}}; font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">
+<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="{{songIcon}}"></path></svg>
+{{songLabel}}
+</button>
+<span style="font-size: 15px; font-weight: 700; color: #F6DCD3">Сыграно глав: {{playedCount}} из 6</span>
+</div>
+
+<sc-if value="{{showWalk}}" hint-placeholder-val="{{ false }}">
+<div style="width: 100%; max-width: 640px; background: #FBF1E3; color: #8E141B; padding: 22px 26px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<span style="font-family: 'Ruslan Display', serif; font-size: 32px">Не оглядывайся</span>
+<span style="font-size: 16px; line-height: 1.5; color: #5E0F14">Песня сыграна. Эвридика идёт за тобой к свету.</span>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px"><button onClick="{{lookBack}}" style="min-height: 46px; padding: 0 20px; border: 2px solid #8E141B; border-radius: 0; background: transparent; color: #8E141B; font-family: inherit; font-size: 14px; font-weight: 800; text-transform: uppercase; cursor: pointer">Оглянуться</button><button onClick="{{goForward}}" style="min-height: 46px; padding: 0 20px; border: 2px solid #8E141B; border-radius: 0; background: #8E141B; color: #FBF1E3; font-family: inherit; font-size: 14px; font-weight: 800; text-transform: uppercase; cursor: pointer">Не оглядываться</button></div>
+</div>
+</sc-if>
+<sc-if value="{{looked}}" hint-placeholder-val="{{ false }}">
+<div style="width: 100%; max-width: 640px; background: #FBF1E3; color: #8E141B; padding: 22px 26px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<span style="font-family: 'Ruslan Display', serif; font-size: 32px">Он оглянулся</span>
+<span style="font-size: 16px; line-height: 1.5; color: #5E0F14">Эвридика исчезла. А родопская песня «Излел е Дельо хайдутин» с 1977 года летит в космосе на пластинке «Вояджера».</span>
+<button onClick="{{reset}}" style="min-height: 46px; padding: 0 20px; border: none; border-radius: 0; background: #8E141B; color: #FBF1E3; font-family: inherit; font-size: 14px; font-weight: 800; text-transform: uppercase; cursor: pointer">Сыграть заново</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{onEndBack}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 auto; width: 100%; max-width: 1200px; margin: 0 auto; padding: 32px 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="text-align: center">
+<p style="margin: 0 0 10px; font-size: 14px; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase; color: #FFD9B8">Финал · выбор: оглянуться</p>
+<h1 style="margin: 0; font-family: 'Ruslan Display', serif; font-weight: 400; font-size: 64px; line-height: 1; color: #FBF1E3">Он оглянулся</h1>
+</div>
+<div style="border: 4px solid #FBF1E3; border-radius: 0; overflow: hidden"><img src="assets/orpheus-looked-back.svg" alt="Орфей с лирой в сиянии солнца тянется к Эвридике, но она уходит в тёмную пещеру; их руки почти соприкасаются" style="display: block; width: 100%; height: auto"></div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-family: 'Philosopher', serif; font-size: 21px; line-height: 1.6; color: #FFF8EE">У самого выхода, когда впереди уже был свет, Орфей не выдержал и обернулся. Эвридика стояла за его спиной — и в тот же миг растаяла, как тень. Второй раз Аид её не отпустил.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #F6DCD3">Орфей вернулся во Фракию один и больше не пел о любви. По одному из преданий, после его гибели лиру певца боги подняли на небо — так появилось созвездие Лиры.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; padding: 20px 22px; background: #FBF1E3; color: #8E141B; border-radius: 0">
+<p style="margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase">Песня не замолчала</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55">С 1977 года родопская песня «Излел е Дельо хайдутин» летит в космосе на пластинке «Вояджера» — туда, где светит Лира Орфея.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+<button onClick="{{goForward}}" style="min-height: 50px; padding: 0 24px; border: none; border-radius: 0; background: #FBF1E3; color: #8E141B; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer">А если не оглядываться?</button>
+<button onClick="{{reset}}" style="min-height: 50px; padding: 0 22px; border: 2px solid #FBF1E3; border-radius: 0; background: transparent; color: #FBF1E3; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer">Пройти путь снова</button>
+<button onClick="{{endToLyre}}" style="min-height: 50px; padding: 0 22px; border: 2px solid #FBF1E3; border-radius: 0; background: transparent; color: #FBF1E3; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer">К лире</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{onEndFwd}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 auto; width: 100%; max-width: 1200px; margin: 0 auto; padding: 32px 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="text-align: center">
+<p style="margin: 0 0 10px; font-size: 14px; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase; color: #FFD9B8">Другой финал · выбор: не оглядываться</p>
+<h1 style="margin: 0; font-family: 'Ruslan Display', serif; font-weight: 400; font-size: 64px; line-height: 1; color: #FBF1E3">Он не оглянулся</h1>
+<p style="margin: 12px 0 0; font-size: 15px; color: #F6DCD3">Так миф не заканчивается — это наш вариант продолжения.</p>
+</div>
+<div style="border: 4px solid #FBF1E3; border-radius: 0; overflow: hidden"><img src="assets/orpheus-walks-on.svg" alt="Эвридика и Орфей с лирой идут, держась за руки: он ведёт её вперёд, не оглядываясь" style="display: block; width: 100%; height: auto"></div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-family: 'Philosopher', serif; font-size: 21px; line-height: 1.6; color: #FFF8EE">Орфей не обернулся. Он шёл вперёд, слыша за спиной лишь лёгкие шаги, и вывел Эвридику из пещеры прямо в утренние Родопы. Солнце поднялось над горами, и она снова увидела свет.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #F6DCD3">Они вернулись во Фракию, и Орфей сыграл новую песню — не о потере, а о возвращении. Её подхватили пастухи, гайдари и певицы родопских сёл. Поэтому, если однажды вы услышите в горах гайду, — может быть, это всё ещё играет Орфей.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; padding: 20px 22px; background: #FBF1E3; color: #8E141B; border-radius: 0">
+<p style="margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase">Мелодия финала</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55">Песня разрешается и переходит в быструю ръченицу 7/8 — праздничный тракийский танец.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+<button onClick="{{lookBack}}" style="min-height: 50px; padding: 0 24px; border: none; border-radius: 0; background: #FBF1E3; color: #8E141B; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer">А как было в мифе?</button>
+<button onClick="{{reset}}" style="min-height: 50px; padding: 0 22px; border: 2px solid #FBF1E3; border-radius: 0; background: transparent; color: #FBF1E3; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer">Пройти путь снова</button>
+<button onClick="{{endToLyre}}" style="min-height: 50px; padding: 0 22px; border: 2px solid #FBF1E3; border-radius: 0; background: transparent; color: #FBF1E3; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer">К лире</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{onPlace}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 auto; width: 100%; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Главы мифа" style="flex: 1 1 220px; max-width: 260px; background: #6E0E14; padding: 24px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; border-right: 3px solid #FBF1E3">
+<button onClick="{{toLyre}}" style="display: flex; align-items: center; gap: 8px; min-height: 46px; margin-bottom: 14px; padding: 0 14px; border: 2px solid #FBF1E3; border-radius: 0; background: transparent; color: #FBF1E3; font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+К лире
+</button>
+<p style="margin: 0 0 4px; font-size: 12px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #FFD9B8">Главы мифа</p>
+<sc-for list="{{places}}" as="item" hint-placeholder-count="6">
+<button onClick="{{item.go}}" aria-label="{{item.ariaLabel}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 6px 12px; border: none; border-radius: 0; background: {{item.chipBg}}; color: {{item.chipColor}}; font-family: inherit; text-align: left; cursor: pointer">
+<span style="flex: none; width: 34px; font-family: 'Ruslan Display', serif; font-size: 20px">{{item.roman}}</span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 800">{{item.short}}</span><span style="font-size: 13px; opacity: 0.85">нота {{item.note}}</span></span>
+</button>
+</sc-for>
+</nav>
+
+<div style="flex: 999 1 640px; min-width: 0; padding: 26px 36px 34px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="min-width: 0">
+<p style="margin: 0 0 8px; font-size: 14px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: #FFD9B8">Глава {{cur.roman}} · {{cur.mood}} · нота {{cur.note}}</p>
+<h1 style="margin: 0; font-family: 'Ruslan Display', serif; font-weight: 400; font-size: 52px; line-height: 1.05; color: #FBF1E3">{{cur.name}}</h1>
+<p style="display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font-size: 16px; color: #F6DCD3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBF1E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"></path></svg>Мелодия: {{curMusic}}</p>
+</div>
+<button onClick="{{goNext}}" style="display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px 0 20px; border: none; border-radius: 0; background: #FBF1E3; color: #8E141B; font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Дальше: {{nextName}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+
+<div style="padding: 10px; background: #FBF1E3">
+<div style="width: 100%; position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #5E0F14">
+<svg viewBox="{{vb}}" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+<defs><pattern id="chalkSpeck" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="2" r="0.22" fill="#FBF1E3" opacity="0.55"></circle><circle cx="5" cy="5.5" r="0.18" fill="#FBF1E3" opacity="0.4"></circle><circle cx="4" cy="1" r="0.12" fill="#FBF1E3" opacity="0.35"></circle></pattern></defs>
+<rect x="-100" y="-100" width="800" height="600" fill="#5E0F14"></rect>
+<path d="{{gridD}}" fill="none" stroke="#FBF1E3" stroke-opacity="0.32" stroke-width="1.3" vector-effect="non-scaling-stroke"></path>
+<path d="{{borderD}}" fill="#8E141B" stroke="#FBF1E3" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{mtTri}}" fill="#FBF1E3"></path>
+<path d="{{mtTrees}}" fill="none" stroke="#FBF1E3" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="M140 286 C 165 272, 185 268, 200 270 S 225 274, 235 275 S 290 282, 313 287 S 355 305, 372 324" fill="none" stroke="#FBF1E3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path><path d="M140 286 C 165 272, 185 268, 200 270 S 225 274, 235 275 S 290 282, 313 287 S 355 305, 372 324" fill="none" stroke="#8E141B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+<path d="M175 352 C 200 345, 230 350, 255 342 S 285 335, 292 338 S 330 350, 362 352" fill="none" stroke="#FBF1E3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path><path d="M175 352 C 200 345, 230 350, 255 342 S 285 335, 292 338 S 330 350, 362 352" fill="none" stroke="#8E141B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+<line x1="233" y1="273" x2="295" y2="212" stroke="#F5C04A" stroke-width="4" stroke-linecap="round" stroke-dasharray="{{dash1}}" stroke-opacity="{{seg1}}" vector-effect="non-scaling-stroke"></line>
+<line x1="295" y1="212" x2="252" y2="299" stroke="#F5C04A" stroke-width="4" stroke-linecap="round" stroke-dasharray="{{dash2}}" stroke-opacity="{{seg2}}" vector-effect="non-scaling-stroke"></line>
+<line x1="252" y1="299" x2="198" y2="345" stroke="#F5C04A" stroke-width="4" stroke-linecap="round" stroke-dasharray="{{dash3}}" stroke-opacity="{{seg3}}" vector-effect="non-scaling-stroke"></line>
+<line x1="198" y1="345" x2="290" y2="332" stroke="#F5C04A" stroke-width="4" stroke-linecap="round" stroke-dasharray="{{dash4}}" stroke-opacity="{{seg4}}" vector-effect="non-scaling-stroke"></line>
+<line x1="290" y1="332" x2="309" y2="351" stroke="#F5C04A" stroke-width="4" stroke-linecap="round" stroke-dasharray="{{dash5}}" stroke-opacity="{{seg5}}" vector-effect="non-scaling-stroke"></line>
+<rect x="-100" y="-100" width="800" height="600" fill="url(#chalkSpeck)"></rect></svg>
+<sc-for list="{{riverLabels}}" as="lab" hint-placeholder-count="2">
+<span style="position: absolute; left: {{lab.lx}}; top: {{lab.ty}}; transform: translate(-50%, -50%) rotate(-8deg); font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 24px; color: #FBF1E3; white-space: nowrap">~ {{lab.text}} ~</span>
+</sc-for>
+<sc-for list="{{mapLabels}}" as="lab" hint-placeholder-count="3">
+<span style="position: absolute; left: {{lab.lx}}; top: {{lab.ty}}; transform: translate(-50%, -50%); font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 26px; letter-spacing: 0.14em; color: #FBF1E3; white-space: nowrap; border-bottom: 2px solid #FBF1E3; line-height: 1">{{lab.text}}</span>
+</sc-for>
+<sc-for list="{{others}}" as="o" hint-placeholder-count="2">
+<button onClick="{{o.go}}" aria-label="{{o.ariaLabel}}" style="position: absolute; left: {{o.lx}}; top: {{o.ty}}; transform: translate(-50%, -50%); width: 44px; height: 44px; padding: 0; border: none; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<span style="display: block; width: 12px; height: 12px; border-radius: 50%; border: 3px solid #FBF1E3; background: #8E141B"></span>
+<span style="position: absolute; left: 34px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 24px; color: #FBF1E3">{{o.short}}</span>
+</button>
+</sc-for>
+<sc-for list="{{sights}}" as="s" hint-placeholder-count="2">
+<button onClick="{{s.open}}" aria-label="{{s.aria}}" style="position: absolute; left: {{s.lx}}; top: {{s.ty}}; transform: translate(-50%, -50%); width: 44px; height: 44px; padding: 0; border: 2px solid #5E0F14; border-radius: 50%; background: #FBF1E3; color: #5E0F14; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.icon}}"></path></svg>
+<span style="position: absolute; {{s.side}}: 50px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 24px; color: #FBF1E3; background: #5E0F14; padding: 0 10px; border: 1.5px dashed #FBF1E3">{{s.n}}. {{s.name}}</span>
+</button>
+</sc-for>
+<span style="pointer-events: none; position: absolute; left: {{mainLx}}; top: {{mainTy}}; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 3px solid #FBF1E3; box-sizing: border-box; animation: vPulse 2.2s ease-out infinite"></span>
+<span style="pointer-events: none; position: absolute; left: {{mainLx}}; top: {{mainTy}}; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; background: #F5C04A; border: 5px solid #FBF1E3; box-sizing: border-box"></span>
+<span style="pointer-events: none; position: absolute; left: {{mainLx}}; top: {{mainTy}}; transform: translate(-50%, calc(-100% - 30px)); white-space: nowrap; background: #FBF1E3; color: #5E0F14; padding: 2px 16px 0; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 34px; letter-spacing: 0.08em">{{cur.short}}</span>
+<div style="position: absolute; right: 16px; top: 16px; width: 76px; height: 76px; color: #FBF1E3" aria-hidden="true">
+<svg width="76" height="76" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="38" cy="40" r="22"></circle><path d="M38 12v56M10 40h56"></path><path d="M38 12l-6 14h12z" fill="currentColor"></path></svg>
+<span style="position: absolute; left: 50%; top: -12px; transform: translateX(-50%); font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 22px; color: #FBF1E3">С</span>
+</div>
+<div style="position: absolute; left: 16px; top: 16px; width: 168px; padding: 8px 8px 6px; background: #5E0F14; border: 2px solid #FBF1E3">
+<svg viewBox="0 0 600 400" width="150" height="100" style="display: block" aria-hidden="true"><path d="{{borderD}}" fill="#8E141B" stroke="#FBF1E3" stroke-width="6" stroke-linejoin="round"></path><polyline points="233,273 295,212 252,299 198,345 290,332 309,351" fill="none" stroke="#F5C04A" stroke-width="7"></polyline><rect x="{{vbx}}" y="{{vby}}" width="170" height="113.33" fill="none" stroke="#FBF1E3" stroke-width="7" stroke-dasharray="14 10"></rect></svg>
+<p style="margin: 2px 0 0; font-family: 'Amatic SC', cursive; font-weight: 700; font-size: 20px; color: #FBF1E3">Вся Болгария</p>
+</div>
+</div>
+</div>
+
+<section aria-label="Галерея">
+<p style="margin: 0 0 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #FFD9B8">Галерея · {{cur.short}} и окрестности</p>
+<div style="position: relative; aspect-ratio: 21 / 9; background: #FBF1E3; color: #8E141B; border-radius: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+<svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{gs.icon}}"></path></svg>
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.8">Место для фото</span>
+<span style="position: absolute; left: 18px; top: 16px; padding: 4px 10px; background: #8E141B; color: #FBF1E3; font-size: 13px; font-weight: 800; border-radius: 0">{{gs.n}} / {{gs.total}}</span>
+<button onClick="{{galPrev}}" aria-label="Предыдущее фото" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; border: none; border-radius: 0; background: #8E141B; color: #FBF1E3; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button onClick="{{galNext}}" aria-label="Следующее фото" style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; border: none; border-radius: 0; background: #8E141B; color: #FBF1E3; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 16px">
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0 0 4px; font-family: 'Ruslan Display', serif; font-size: 28px; line-height: 1.15; color: #FBF1E3">{{gs.name}}</p>
+<p style="font-family: 'Lora', serif; margin: 0; font-size: 16px; line-height: 1.55; color: #F6DCD3">{{gs.caption}}</p>
+</div>
+<div style="display: flex; gap: 2px">
+<sc-for list="{{galDots}}" as="d" hint-placeholder-count="4">
+<button onClick="{{d.pick}}" aria-label="{{d.aria}}" style="width: 32px; height: 44px; border: none; padding: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 12px; height: 12px; border-radius: 0; background: {{d.bg}}"></span></button>
+</sc-for>
+</div>
+</div>
+</section>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; border: 2px solid #FBF1E3; padding: 22px 24px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #FFD9B8">Что происходит по мифу</p>
+<p style="font-family: 'Lora', serif; margin: 0; font-size: 19px; line-height: 1.6">{{cur.myth}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{traits}}" as="t" hint-placeholder-count="3">
+<span style="display: flex; align-items: center; gap: 8px; padding: 7px 12px; background: #6E0E14; font-size: 14px; font-weight: 700"><span style="width: 8px; height: 8px; background: #FBF1E3" aria-hidden="true"></span>{{t.text}}</span>
+</sc-for>
+</div>
+<p style="font-family: 'Lora', serif; margin: 0; padding-top: 12px; border-top: 2px dotted #C9666C; font-size: 15px; line-height: 1.5; color: #F6DCD3">{{cur.route}}</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #FFD9B8">Рядом стоит увидеть</p>
+<sc-for list="{{sights}}" as="s" hint-placeholder-count="2">
+<button onClick="{{s.open}}" aria-label="{{s.aria}}" style="display: flex; gap: 14px; align-items: center; padding: 12px 14px; border: none; border-radius: 0; background: #FBF1E3; color: #8E141B; font-family: inherit; text-align: left; cursor: pointer">
+<span style="position: relative; flex: none; width: 48px; height: 48px; background: #8E141B; color: #FBF1E3; display: flex; align-items: center; justify-content: center">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.icon}}"></path></svg>
+</span>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 17px; font-weight: 800">{{s.n}}. {{s.name}}</span><span style="font-family: 'Lora', serif; font-size: 14px; line-height: 1.4; color: #5E0F14">{{s.text}}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{sightOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 32px; box-sizing: border-box; background: rgba(40,5,8,0.78)">
+<button onClick="{{closeSight}}" aria-label="Закрыть подробности" style="position: absolute; inset: 0; border: none; padding: 0; background: transparent; cursor: pointer"></button>
+<div role="dialog" aria-label="{{sd.name}}" style="position: relative; width: 100%; max-width: 680px; max-height: 100%; overflow-y: auto; background: #FBF1E3; color: #2A0709; box-sizing: border-box">
+<svg width="100%" height="24" style="display: block" aria-hidden="true"><defs><pattern id="rPixBot2" width="64" height="32" patternUnits="userSpaceOnUse"><rect width="64" height="32" fill="#E0343E"></rect><rect x="12" y="0" width="4" height="4" fill="#2A0709"></rect><rect x="44" y="0" width="4" height="4" fill="#FBF1E3"></rect><rect x="8" y="4" width="4" height="4" fill="#2A0709"></rect><rect x="12" y="4" width="4" height="4" fill="#FBF1E3"></rect><rect x="16" y="4" width="4" height="4" fill="#2A0709"></rect><rect x="40" y="4" width="4" height="4" fill="#FBF1E3"></rect><rect x="44" y="4" width="4" height="4" fill="#FBF1E3"></rect><rect x="48" y="4" width="4" height="4" fill="#FBF1E3"></rect><rect x="4" y="8" width="4" height="4" fill="#2A0709"></rect><rect x="8" y="8" width="4" height="4" fill="#FBF1E3"></rect><rect x="16" y="8" width="4" height="4" fill="#FBF1E3"></rect><rect x="20" y="8" width="4" height="4" fill="#2A0709"></rect><rect x="44" y="8" width="4" height="4" fill="#FBF1E3"></rect><rect x="0" y="12" width="4" height="4" fill="#2A0709"></rect><rect x="4" y="12" width="4" height="4" fill="#FBF1E3"></rect><rect x="12" y="12" width="4" height="4" fill="#FBF1E3"></rect><rect x="20" y="12" width="4" height="4" fill="#FBF1E3"></rect><rect x="24" y="12" width="4" height="4" fill="#2A0709"></rect><rect x="4" y="16" width="4" height="4" fill="#2A0709"></rect><rect x="8" y="16" width="4" height="4" fill="#FBF1E3"></rect><rect x="16" y="16" width="4" height="4" fill="#FBF1E3"></rect><rect x="20" y="16" width="4" height="4" fill="#2A0709"></rect><rect x="44" y="16" width="4" height="4" fill="#FBF1E3"></rect><rect x="8" y="20" width="4" height="4" fill="#2A0709"></rect><rect x="12" y="20" width="4" height="4" fill="#FBF1E3"></rect><rect x="16" y="20" width="4" height="4" fill="#2A0709"></rect><rect x="40" y="20" width="4" height="4" fill="#FBF1E3"></rect><rect x="44" y="20" width="4" height="4" fill="#FBF1E3"></rect><rect x="48" y="20" width="4" height="4" fill="#FBF1E3"></rect><rect x="12" y="24" width="4" height="4" fill="#2A0709"></rect><rect x="44" y="24" width="4" height="4" fill="#FBF1E3"></rect></pattern></defs><rect width="100%" height="24" fill="url(#rPixBot2)"></rect></svg>
+<div style="padding: 26px 34px 30px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 18px">
+<span style="flex: none; width: 84px; height: 84px; background: #8E141B; color: #FBF1E3; display: flex; align-items: center; justify-content: center"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sd.icon}}"></path></svg></span>
+<div style="flex: 1 1 auto; min-width: 0">
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #8E141B">Рядом с: {{cur.short}} · {{sd.n}} из {{sightsCount}}</p>
+<h2 style="margin: 0; font-family: 'Ruslan Display', serif; font-weight: 400; font-size: 36px; line-height: 1.05; color: #8E141B">{{sd.name}}</h2>
+</div>
+<button onClick="{{closeSight}}" aria-label="Закрыть" style="flex: none; align-self: flex-start; width: 44px; height: 44px; border: 2px solid #8E141B; border-radius: 0; background: transparent; color: #8E141B; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<p style="font-family: 'Lora', serif; margin: 0; font-style: italic; font-size: 20px; line-height: 1.5; color: #5E0F14">{{sd.text}}</p>
+<p style="font-family: 'Lora', serif; margin: 0; font-size: 17px; line-height: 1.65">{{sd.more}}</p>
+<div style="padding: 14px 16px; background: #8E141B; color: #FFF8EE"><p style="margin: 0 0 2px; font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #FFD9B8">Совет</p><p style="font-family: 'Lora', serif; margin: 0; font-size: 15px; line-height: 1.5">{{sd.tip}}</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-if value="{{hasOtherSight}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{nextSight}}" style="min-height: 46px; padding: 0 18px; border: none; border-radius: 0; background: #8E141B; color: #FBF1E3; font-family: inherit; font-size: 14px; font-weight: 800; text-transform: uppercase; cursor: pointer">{{nextSightName}} →</button>
+</sc-if>
+<button onClick="{{closeSight}}" style="min-height: 46px; padding: 0 18px; border: 2px solid #8E141B; border-radius: 0; background: transparent; color: #8E141B; font-family: inherit; font-size: 14px; font-weight: 800; text-transform: uppercase; cursor: pointer">К карте</button>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<svg width="100%" height="32" style="display: block; flex: none; margin-top: auto" aria-hidden="true"><defs><pattern id="rPixBot" width="64" height="32" patternUnits="userSpaceOnUse"><rect width="64" height="32" fill="#E0343E"></rect><rect x="12" y="0" width="4" height="4" fill="#2A0709"></rect><rect x="44" y="0" width="4" height="4" fill="#FBF1E3"></rect><rect x="8" y="4" width="4" height="4" fill="#2A0709"></rect><rect x="12" y="4" width="4" height="4" fill="#FBF1E3"></rect><rect x="16" y="4" width="4" height="4" fill="#2A0709"></rect><rect x="40" y="4" width="4" height="4" fill="#FBF1E3"></rect><rect x="44" y="4" width="4" height="4" fill="#FBF1E3"></rect><rect x="48" y="4" width="4" height="4" fill="#FBF1E3"></rect><rect x="4" y="8" width="4" height="4" fill="#2A0709"></rect><rect x="8" y="8" width="4" height="4" fill="#FBF1E3"></rect><rect x="16" y="8" width="4" height="4" fill="#FBF1E3"></rect><rect x="20" y="8" width="4" height="4" fill="#2A0709"></rect><rect x="44" y="8" width="4" height="4" fill="#FBF1E3"></rect><rect x="0" y="12" width="4" height="4" fill="#2A0709"></rect><rect x="4" y="12" width="4" height="4" fill="#FBF1E3"></rect><rect x="12" y="12" width="4" height="4" fill="#FBF1E3"></rect><rect x="20" y="12" width="4" height="4" fill="#FBF1E3"></rect><rect x="24" y="12" width="4" height="4" fill="#2A0709"></rect><rect x="4" y="16" width="4" height="4" fill="#2A0709"></rect><rect x="8" y="16" width="4" height="4" fill="#FBF1E3"></rect><rect x="16" y="16" width="4" height="4" fill="#FBF1E3"></rect><rect x="20" y="16" width="4" height="4" fill="#2A0709"></rect><rect x="44" y="16" width="4" height="4" fill="#FBF1E3"></rect><rect x="8" y="20" width="4" height="4" fill="#2A0709"></rect><rect x="12" y="20" width="4" height="4" fill="#FBF1E3"></rect><rect x="16" y="20" width="4" height="4" fill="#2A0709"></rect><rect x="40" y="20" width="4" height="4" fill="#FBF1E3"></rect><rect x="44" y="20" width="4" height="4" fill="#FBF1E3"></rect><rect x="48" y="20" width="4" height="4" fill="#FBF1E3"></rect><rect x="12" y="24" width="4" height="4" fill="#2A0709"></rect><rect x="44" y="24" width="4" height="4" fill="#FBF1E3"></rect></pattern></defs><rect width="100%" height="32" fill="url(#rPixBot)"></rect></svg>
+</div>
+</template>
+<script>
+
+// ---- Мини-движок шаблонов: {{значения}}, <sc-if>, <sc-for>, onClick ----
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(patch) { Object.assign(this.state, typeof patch === 'function' ? patch(this.state) : patch); scheduleRender(); }
+  forceUpdate() { scheduleRender(); }
+}
+var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g, comp, root, tpl, pending = false;
+function scheduleRender() { if (pending) return; pending = true; Promise.resolve().then(function () { pending = false; render(); }); }
+function lookup(path, scope) {
+  path = path.trim();
+  if (path === 'true') return true; if (path === 'false') return false;
+  if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+  var v = scope, parts = path.split('.');
+  for (var i = 0; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+  return v;
+}
+function interp(str, scope) { return str.replace(HOLE, function (m, p) { var v = lookup(p, scope); return v == null ? '' : String(v); }); }
+function whole(str) { var m = (str || '').match(/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/); return m ? m[1] : null; }
+function kids(node) { return node.content ? node.content.childNodes : node.childNodes; }
+function renderNode(node, scope, out) {
+  if (node.nodeType === 3) { out.appendChild(document.createTextNode(interp(node.nodeValue, scope))); return; }
+  if (node.nodeType !== 1) return;
+  var tag = node.localName.toLowerCase(), i;
+  if (tag === 'sc-if') { if (lookup(whole(node.getAttribute('value')) || 'false', scope)) for (i = 0; i < node.childNodes.length; i++) renderNode(node.childNodes[i], scope, out); return; }
+  if (tag === 'sc-for') {
+    var list = lookup(whole(node.getAttribute('list')) || '', scope) || [], as = node.getAttribute('as') || 'item';
+    list.forEach(function (it, k) { var sc = Object.create(scope); sc[as] = it; sc.$index = k; for (var j = 0; j < node.childNodes.length; j++) renderNode(node.childNodes[j], sc, out); });
+    return;
+  }
+  var el = node.namespaceURI === 'http://www.w3.org/2000/svg' ? document.createElementNS(node.namespaceURI, node.localName) : document.createElement(node.localName);
+  for (i = 0; i < node.attributes.length; i++) {
+    var a = node.attributes[i], n = a.name, w = whole(a.value);
+    if (n.indexOf('hint-') === 0) continue;
+    if (n.indexOf('on') === 0) { var fn = w ? lookup(w, scope) : null; if (typeof fn === 'function') el.addEventListener(n.slice(2).toLowerCase(), fn); continue; }
+    var val = w !== null ? lookup(w, scope) : interp(a.value, scope);
+    if (val === false || val == null) continue;
+    el.setAttribute(n, val === true ? '' : String(val));
+  }
+  for (i = 0; i < node.childNodes.length; i++) renderNode(node.childNodes[i], scope, el);
+  out.appendChild(el);
+}
+function render() {
+  var vals = comp.renderVals(), frag = document.createDocumentFragment(), nodes = tpl.content.childNodes;
+  for (var i = 0; i < nodes.length; i++) renderNode(nodes[i], vals, frag);
+  root.replaceChildren(frag);
+}
+
+var PLACES = [
+  { short: 'Пловдив', name: 'Пловдив, древняя Евмолпия', note: 'Ре', mood: 'рождение', freq: 293.66, x: 233, y: 273, icon: 'column',
+    myth: 'История начинается. Орфей — фракиец, сын царя Эагра и музы Каллиопы. Греки сделали его героем своих мифов, но родина его — эти земли. Фракийское имя Пловдива, Евмолпия, дано в честь мифического царя-певца Евмолпа.',
+    traits: ['Семь холмов', 'Античный театр', 'Фракийское прошлое'],
+    sights: [
+      { name: 'Старосел', text: 'Фракийский храм-мавзолей и винодельни: вино было частью культа Диониса.', more: 'Фракийский храм-мавзолей IV века до н. э., скрытый под курганом. Внутри — круглый зал с колоннами, где, как считают, проходили обряды. Вокруг — виноградники: вино у фракийцев было частью культа Диониса, которому служил Орфей.', tip: 'Поездку удобно совместить с дегустацией вина в местных винодельнях.', x: 216, y: 230, icon: 'column', side: 'left' },
+      { name: 'Бачковский монастырь', text: 'Один из старейших монастырей Болгарии, у подножия Родоп.', more: 'Основан в 1083 году византийским военачальником Григорием Бакуриани и сегодня — один из крупнейших монастырей Болгарии. Здесь хранится почитаемая икона Богородицы, а в средневековой костнице сохранились старинные росписи.', tip: 'Одежда скромная: плечи и колени лучше закрыть.', x: 242, y: 300, icon: 'church', side: 'left' }
+    ],
+    route: 'Из Софии около 2 часов на поезде или автобусе.' },
+  { short: 'Казанлык', name: 'Долина фракийских царей', note: 'Ми', mood: 'путь', freq: 329.63, x: 295, y: 212, icon: 'tomb',
+    myth: 'Орфей получает лиру и учится петь так, что его слушает вся природа. Фракийские цари-жрецы, похороненные в этой долине, верили: избранный певец знает путь между миром живых и миром мёртвых.',
+    traits: ['Фракийские гробницы', 'Золото фракийцев', 'Долина роз'],
+    sights: [
+      { name: 'Голяма Косматка', text: 'Гробница царя Севта III, рядом нашли его бронзовую голову.', more: 'Гробница фракийского царя Севта III, IV век до н. э. Длинный коридор ведёт к погребальной камере, высеченной из цельного гранитного блока. В 2004 году рядом нашли бронзовую голову царя, а в гробнице — золотой венок.', tip: 'Начните с Музея розы и гробниц в Казанлыке, а сюда приезжайте вторым пунктом.', x: 287, y: 199, icon: 'tomb', side: 'right' },
+      { name: 'Долина роз, Карлово', text: 'Розовые поля; в начале июня — сбор лепестков и Праздник роз.', more: 'Между Балканами и Средней горой выращивают масличную розу: болгарское розовое масло известно на весь мир. В Карлово родился Васил Левски, герой болгарского освобождения.', tip: 'Лучшее время — конец мая и начало июня: розы собирают рано утром.', x: 238, y: 209, icon: 'rose', side: 'right' }
+    ],
+    route: 'Из Пловдива около 2 часов на машине.' },
+  { short: 'Белинташ', name: 'Святилище Белинташ', note: 'Ля', mood: 'дар', freq: 440.0, x: 252, y: 299, icon: 'rock',
+    myth: 'Песня Орфея на вершине силы: она усмиряет зверей, двигает камни и деревья. Скальное плато Белинташ было святилищем Сабазия — фракийского Диониса, которому служил певец.',
+    traits: ['Скальные ниши', 'Вид на Родопы', 'Туман и тайна'],
+    sights: [
+      { name: 'Бачковский монастырь', text: 'Монастырь XI века, известный чудотворной иконой.', more: 'Основан в 1083 году византийским военачальником Григорием Бакуриани и сегодня — один из крупнейших монастырей Болгарии. Здесь хранится почитаемая икона Богородицы, а в средневековой костнице сохранились старинные росписи.', tip: 'Одежда скромная: плечи и колени лучше закрыть.', x: 241, y: 300, icon: 'church', side: 'right' },
+      { name: 'Чудные мосты', text: 'Природные каменные арки, промытые рекой.', more: 'Огромные природные арки из мрамора, которые вода промывала тысячи лет. По ним и под ними проходят тропы, а вокруг — сосновый лес Родоп.', tip: 'Берите удобную обувь: тропы каменистые и местами скользкие.', x: 238, y: 316, icon: 'bridge', side: 'right' }
+    ],
+    route: 'От Асеновграда на машине, затем около часа пешком.' },
+  { short: 'Триград', name: 'Пещера Дьявольское горло', note: 'Ре', mood: 'спуск', freq: 146.83, x: 198, y: 345, icon: 'waterfall',
+    myth: 'Эвридику жалит змея, и она умирает. Орфей спускается за ней в царство Аида. По легенде, вход в подземный мир — здесь: внутри пещеры с высоты около 40 метров падает подземный водопад.',
+    traits: ['Подземный водопад', 'Узкое ущелье', 'Пещеры'],
+    sights: [
+      { name: 'Ягодинская пещера', text: 'Многоярусная пещера с натёчными «занавесами».', more: 'Одна из самых длинных пещер Родоп, в несколько ярусов. Внутри — сталактиты, сталагмиты и «пещерные жемчужины». У входа археологи нашли следы жилья людей медного века.', tip: 'Вход только с экскурсией; внутри прохладно круглый год, возьмите кофту.', x: 190, y: 337, icon: 'cave', side: 'right' },
+      { name: 'Село Гела', text: 'Местные жители считают его родиной Орфея.', more: 'Горное село недалеко от Широкой лыки. Местные предания называют его родиной Орфея. Здесь проходит известное состязание исполнителей на родопской гайде — музыка этих гор будто продолжает песню Орфея.', tip: 'Загляните в Широку лыку по пути: там сохранились старые родопские дома.', x: 216, y: 335, icon: 'town', side: 'left' }
+    ],
+    route: 'Из Смоляна около 1,5 часа на машине по горной дороге.' },
+  { short: 'Перперикон', name: 'Перперикон', note: 'Ля', mood: 'возвращение', freq: 440.0, x: 290, y: 332, icon: 'column',
+    myth: 'Песня трогает даже Аида и Персефону. Они отпускают Эвридику с одним условием: Орфей не должен оглядываться, пока не выйдет к свету. На этой скале, как считают археологи, был оракул Диониса.',
+    traits: ['Город в скале', 'Храм Диониса', 'Оракул'],
+    sights: [
+      { name: 'Каменные грибы', text: 'Природные «скульптуры» из вулканической породы.', more: 'Природные «грибы» из розового вулканического туфа у села Бели-Пласт. Мягкая порода выветрилась, а более твёрдые «шляпки» остались — получились каменные скульптуры высотой в несколько метров.', tip: 'Красивее всего на закате, когда камень становится розовым.', x: 303, y: 314, icon: 'rock', side: 'left' },
+      { name: 'Кырджали', text: 'Город у водохранилища, удобная база для поездок.', more: 'Город на реке Арда, рядом с двумя большими водохранилищами. В местном историческом музее хранятся находки с Перперикона и других фракийских святилищ.', tip: 'Удобная база: отсюда близко и до Перперикона, и до Татула.', x: 279, y: 340, icon: 'lake', side: 'right' }
+    ],
+    route: 'Около 15 км от Кырджали, на машине или такси.' },
+  { short: 'Татул', name: 'Святилище Татул', note: 'Ми♭', mood: 'оглядка', freq: 311.13, x: 309, y: 351, icon: 'tomb',
+    myth: 'У самого выхода Орфей оглядывается — и Эвридика исчезает навсегда. Певец остаётся один. Гробницу, высеченную в скале Татула, некоторые археологи считают гробницей самого Орфея.',
+    traits: ['Скальная гробница', 'Святилище на холме', 'Конец песни'],
+    sights: [
+      { name: 'Момчилград', text: 'Ближайший город, отсюда начинается дорога к святилищу.', more: 'Небольшой город в Восточных Родопах. Отсюда дорога ведёт к селу Татул и к святилищу на скале — последней точке песни Орфея.', tip: 'Приезжайте к Татулу ближе к вечеру, когда скалы освещены мягким светом.', x: 297, y: 358, icon: 'town', side: 'right' }
+    ],
+    route: 'Около 20 км от Кырджали, рядом с Момчилградом.' }
+];
+var LABELS = [
+  { text: 'РОДОПЫ', x: 222, y: 322 },
+  { text: 'РИЛА', x: 124, y: 290 },
+  { text: 'ПИРИН', x: 110, y: 330 },
+  { text: 'ΕΛΛΑΣ · ГРЕЦИЯ', x: 240, y: 392 },
+  { text: 'СТАРА ПЛАНИНА', x: 290, y: 160 }
+];
+var ICONS = {
+  column: 'M4 20h16M5 8h14M6 5h12l1 3H5zM7 8v12M12 8v12M17 8v12',
+  tomb: 'M2 19C6 10 18 10 22 19zM10 19v-4h4v4',
+  rock: 'M5 10c0-3 3-5 7-5s7 2 7 5H5zM10 10v10M14 10v10M7 20h10',
+  waterfall: 'M4 4h16M8 4v10M12 4v14M16 4v10M5 20c2-2 4-2 7 0s5 2 7 0',
+  church: 'M12 2v4M10 4h4M6 20v-9l6-5 6 5v9M4 20h16M10 20v-5h4v5',
+  rose: 'M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 13v8M12 17c-3 0-4-2-4-3M12 18c3 0 4-2 4-3',
+  bridge: 'M2 20v-8c0-4 4-7 10-7s10 3 10 7v8M7 20v-5c0-2 2-4 5-4s5 2 5 4v5',
+  cave: 'M3 20C3 10 8 5 12 5s9 5 9 15zM9 20c0-5 1.5-8 3-8s3 3 3 8',
+  town: 'M3 20V10l5-3 5 3v10M13 20V6l4-2 4 2v14M2 20h20',
+  lake: 'M3 15c3-2 6-2 9 0s6 2 9 0M3 19c3-2 6-2 9 0s6 2 9 0M8 10c2-2 6-2 8 0'
+};
+var BORDER = [[38,6],[114,58],[209,72],[304,78],[361,39],[446,20],[532,33],[597,65],[599,111],[537,137],[532,202],[494,234],[518,293],[542,296],[465,286],[385,329],[342,384],[257,377],[181,358],[124,371],[67,364],[57,345],[67,267],[10,241],[57,163],[10,85]];
+var RIVER_LABELS = [{ text: 'Марица', x: 272, y: 286 }, { text: 'Арда', x: 236, y: 355 }];
+function inside(x, y) {
+  var c = false;
+  for (var i = 0, j = BORDER.length - 1; i < BORDER.length; j = i++) {
+    var xi = BORDER[i][0], yi = BORDER[i][1], xj = BORDER[j][0], yj = BORDER[j][1];
+    if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c;
+  }
+  return c;
+}
+var MOUNTAINS_D = (function () {
+  var seed = 7;
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  var keep = [];
+  PLACES.forEach(function (p) { keep.push([p.x, p.y]); p.sights.forEach(function (s) { keep.push([s.x, s.y]); }); });
+  function clear(x, y) { for (var k = 0; k < keep.length; k++) { var dx = keep[k][0] - x, dy = keep[k][1] - y; if (dx * dx + dy * dy < 100) return false; } return true; }
+  var pts = [];
+  function area(x0, x1, y0, y1, step) { for (var y = y0; y <= y1; y += step) for (var x = x0; x <= x1; x += step) pts.push([x + (rnd() - 0.5) * step * 0.7, y + (rnd() - 0.5) * step * 0.6]); }
+  area(150, 330, 300, 372, 11);
+  area(95, 150, 262, 352, 10);
+  var ridge = [[40, 140], [150, 170], [260, 190], [330, 185], [420, 190], [515, 198]];
+  for (var r = 0; r < ridge.length - 1; r++) {
+    var a = ridge[r], b = ridge[r + 1], n = Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 10);
+    for (var t = 0; t < n; t++) { var f = t / n, x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f; pts.push([x + (rnd() - 0.5) * 6, y - 6 + rnd() * 3]); pts.push([x + 5 + (rnd() - 0.5) * 6, y + 4 + rnd() * 3]); }
+  }
+  var d = '';
+  pts.forEach(function (p) {
+    var x = p[0], y = p[1], h = 3 + rnd() * 2, w = 3 + rnd() * 1.5;
+    if (!inside(x, y) || !inside(x, y + 3) || !clear(x, y)) return;
+    d += 'M' + (x - w).toFixed(1) + ' ' + (y + h * 0.6).toFixed(1) + 'L' + x.toFixed(1) + ' ' + (y - h).toFixed(1) + 'L' + (x + w).toFixed(1) + ' ' + (y + h * 0.6).toFixed(1) + 'Z';
+  });
+  return d;
+})();
+
+var MT_PARTS = (function () {
+  var tri = '', trees = '', dots = '';
+  MOUNTAINS_D.split('Z').forEach(function (seg) {
+    if (!seg) return;
+    var n = seg.replace(/[ML]/g, ' ').trim().split(/\s+/).map(Number);
+    var x = n[2], top = n[3], base = n[1], cy = (top + base) / 2;
+    if (x > 150 && base > 296) {
+      trees += 'M' + x.toFixed(1) + ' ' + (top - 1).toFixed(1) + 'L' + (x - 2.4).toFixed(1) + ' ' + base.toFixed(1) + 'M' + x.toFixed(1) + ' ' + (top - 1).toFixed(1) + 'L' + (x + 2.4).toFixed(1) + ' ' + base.toFixed(1) + 'M' + x.toFixed(1) + ' ' + (top - 1).toFixed(1) + 'V' + (base + 2).toFixed(1) + 'M' + (x - 1.4).toFixed(1) + ' ' + cy.toFixed(1) + 'H' + (x + 1.4).toFixed(1);
+    } else { tri += seg + 'Z'; }
+    dots += 'M' + (x - 2.4).toFixed(1) + ' ' + cy.toFixed(1) + 'a2.4 1.1 -20 1 0 4.8 0a2.4 1.1 -20 1 0 -4.8 0z';
+  });
+  return { tri: tri, trees: trees, dots: dots };
+})();
+var GRID_D = (function () { var g = ''; for (var x = 0; x <= 600; x += 40) g += 'M' + x + ' -60V460'; for (var y = 0; y <= 400; y += 40) g += 'M-60 ' + y + 'H660'; return g; })();
+var BORDER_D = (function () {
+  var seed = 3; function r() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280 - 0.5; }
+  var d = '';
+  for (var i = 0; i < BORDER.length; i++) {
+    var a = BORDER[i], b = BORDER[(i + 1) % BORDER.length], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 7));
+    for (var k = 0; k < n; k++) { var f = k / n; d += (i === 0 && k === 0 ? 'M' : 'L') + (a[0] + (b[0] - a[0]) * f + (k ? r() * 1.8 : 0)).toFixed(1) + ' ' + (a[1] + (b[1] - a[1]) * f + (k ? r() * 1.8 : 0)).toFixed(1); }
+  }
+  return d + 'Z';
+})();
+var VW = 170, VH = 113.33;
+
+var N = { D3: 146.83, F3: 174.61, G3: 196.0, A3: 220.0, Bb3: 233.08, C4: 261.63, D4: 293.66, Eb4: 311.13, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.0, A4: 440.0, Bb4: 466.16, B4: 493.88, C5: 523.25, D5: 587.33 };
+var BEAT8 = 0.18;
+var PHRASES = [
+  { inst: 'gaida', music: 'гайда · тракийская ръченица 7/8 (2+2+3)', beat: BEAT8, drone: null,
+    notes: [['A3', 2, 'a'], ['D4', 2], ['F4', 3, 'a'], ['E4', 2, 'a'], ['D4', 2], ['E4', 3, 'ag', 'F4'], ['F4', 2, 'a'], ['E4', 2], ['D4', 4, 'a']] },
+  { inst: 'kaval', music: 'кавал · протяжная тракийская песня на бурдоне', beat: BEAT8, drone: 'D3',
+    notes: [['D4', 2], ['E4', 2], ['F4', 2, 'g', 'G4'], ['G4', 4], ['A4', 2], ['G4', 2], ['F4', 2, 'g', 'G4'], ['E4', 6]] },
+  { inst: 'kaval', music: 'кавал · медленная родопская песня с эхом гор', beat: BEAT8, drone: null,
+    notes: [['F4', 2], ['A4', 3, 'e'], ['C5', 2], ['D5', 4, 'e'], ['C5', 1], ['Bb4', 1], ['A4', 5, 'e']] },
+  { inst: 'gaida', music: 'гайда · «восточный» родопский лад, трели и бурдон', beat: BEAT8, drone: 'D3',
+    notes: [['A4', 1, 'g', 'Bb4'], ['G4', 1], ['Fs4', 1, 'g', 'G4'], ['Eb4', 1], ['D4', 2, 'g', 'Eb4'], ['C4', 2], ['A3', 2], ['D3', 6, 'a']] },
+  { inst: 'gaida', music: 'гайда · восточнородопский ритм 9/8 (2+2+2+3)', beat: BEAT8, drone: null,
+    notes: [['D4', 2, 'a'], ['F4', 2], ['G4', 2], ['A4', 3, 'ag', 'Bb4'], ['Bb4', 2, 'a'], ['A4', 2], ['G4', 2], ['A4', 5, 'a']] },
+  { inst: 'kaval', music: 'кавал · плач, который обрывается на неразрешённой ноте', beat: BEAT8, drone: 'D3', cut: true,
+    notes: [['A4', 2], ['G4', 2], ['F4', 2], ['E4', 2, 'g', 'F4'], ['D4', 3], ['Eb4', 4]] }
+];
+function phraseLen(i) { var p = PHRASES[i]; return p.notes.reduce(function (a, n) { return a + n[1]; }, 0) * p.beat; }
+var LAMENT = { inst: 'kaval', beat: BEAT8, drone: 'D3', notes: [['A4', 2], ['G4', 1], ['F4', 1], ['E4', 2, 'g', 'F4'], ['D4', 3], ['C4', 1], ['Bb3', 1], ['A3', 5], ['D5', 4, 'qe']] };
+var JOY = { inst: 'gaida', beat: 0.16, drone: 'D3', notes: [['D4', 2, 'a'], ['Fs4', 2], ['A4', 3, 'a'], ['B4', 2, 'a'], ['A4', 2], ['G4', 3, 'a'], ['Fs4', 2, 'a'], ['E4', 2], ['Fs4', 3, 'ag', 'G4'], ['E4', 2, 'a'], ['D4', 2], ['A3', 3], ['D4', 4, 'a'], ['D5', 6, 'a']] };
+var GALLERY = [
+  [
+    { name: 'Античный театр', caption: 'Римский театр II века на склоне холма. Летом здесь снова идут спектакли и концерты.', icon: 'column' },
+    { name: 'Старый город', caption: 'Дома эпохи Возрождения с яркими фасадами и эркерами над мощёными улочками.', icon: 'town' },
+    { name: 'Холм Небет-тепе', caption: 'Место первого поселения фракийцев. Отсюда виден весь город и долина Марицы.', icon: 'rock' },
+    { name: 'Квартал Капана', caption: 'Квартал ремёсел: мастерские, галереи и маленькие кафе в узких улочках.', icon: 'town' }
+  ],
+  [
+    { name: 'Казанлыкская гробница', caption: 'Фракийская гробница IV–III века до н. э. с росписью погребального пира. Объект ЮНЕСКО.', icon: 'tomb' },
+    { name: 'Музей розы', caption: 'История болгарского розового масла: старые перегонные котлы и ароматы долины.', icon: 'rose' },
+    { name: 'Голяма Косматка', caption: 'Гробница царя Севта III с длинным коридором и камерой из цельного камня.', icon: 'tomb' },
+    { name: 'Храм на Шипке', caption: 'Храм-памятник с золотыми куполами у подножия Балкан.', icon: 'church' }
+  ],
+  [
+    { name: 'Плато Белинташ', caption: 'Скальное плато с вырубленными нишами — святилище Сабазия.', icon: 'rock' },
+    { name: 'Бачковский монастырь', caption: 'Монастырь XI века с росписями и почитаемой иконой Богородицы.', icon: 'church' },
+    { name: 'Асеновградская крепость', caption: 'Средневековая крепость на скале над ущельем реки Чая.', icon: 'column' },
+    { name: 'Чудные мосты', caption: 'Огромные природные мраморные арки в сосновом лесу.', icon: 'bridge' }
+  ],
+  [
+    { name: 'Дьявольское горло', caption: 'Пещера с подземным водопадом — по легенде, вход в царство Аида.', icon: 'waterfall' },
+    { name: 'Триградское ущелье', caption: 'Отвесные мраморные стены высотой в сотни метров по обе стороны дороги.', icon: 'rock' },
+    { name: 'Ягодинская пещера', caption: 'Многоярусная пещера с натёчными «занавесами» и «пещерным жемчугом».', icon: 'cave' },
+    { name: 'Широка лыка', caption: 'Село с каменными родопскими домами и школой народной музыки.', icon: 'town' }
+  ],
+  [
+    { name: 'Перперикон', caption: 'Город, вырубленный в скале: остатки дворца, храмов и каменных лестниц.', icon: 'column' },
+    { name: 'Каменные грибы', caption: 'Природные «грибы» из розового вулканического туфа.', icon: 'rock' },
+    { name: 'Монастырь Иоанна Предтечи', caption: 'Средневековый монастырь в Кырджали, один из старейших в Родопах.', icon: 'church' },
+    { name: 'Водохранилища Кырджали', caption: 'Озёра среди холмов на реке Арде.', icon: 'lake' }
+  ],
+  [
+    { name: 'Святилище Татул', caption: 'Скала-святилище с высеченной гробницей на вершине холма.', icon: 'tomb' },
+    { name: 'Село Татул', caption: 'Тихое родопское село у подножия святилища.', icon: 'town' },
+    { name: 'Восточные Родопы', caption: 'Мягкие холмы, табачные поля и сёла, где поют старые песни.', icon: 'rock' },
+    { name: 'Момчилград', caption: 'Ближайший город — отсюда начинается дорога к святилищу.', icon: 'town' }
+  ]
+];
+class Component extends DCLogic {
+  state = { screen: null, sel: 3, played: [true, true, true, true, false, false], looked: false };
+
+  out() {
+    var c = this.ctx;
+    if (this.outNode) return this.outNode;
+    var master = c.createGain(), tone = c.createBiquadFilter(), dry = c.createGain(), wet = c.createGain(), rev = c.createConvolver();
+    master.gain.value = 0.85; tone.type = 'lowpass'; tone.frequency.value = 3200; dry.gain.value = 0.8; wet.gain.value = 0.32;
+    var len = Math.floor(c.sampleRate * 2.2), ir = c.createBuffer(2, len, c.sampleRate);
+    for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    rev.buffer = ir;
+    master.connect(tone); tone.connect(dry); tone.connect(rev); rev.connect(wet); dry.connect(c.destination); wet.connect(c.destination);
+    this.outNode = master;
+    return master;
+  }
+
+  pluck(freq, dur, vol, when) {
+    try {
+      if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      var c = this.ctx, sr = c.sampleRate, len = Math.floor(sr * dur);
+      var buf = c.createBuffer(1, len, sr), d = buf.getChannelData(0);
+      var n = Math.max(2, Math.round(sr / freq)), ring = new Float32Array(n), idx = 0;
+      for (var k = 0; k < n; k++) ring[k] = Math.random() * 2 - 1;
+      for (var i = 0; i < len; i++) {
+        var v = ring[idx], nx = ring[(idx + 1) % n];
+        ring[idx] = 0.4975 * (v + nx);
+        d[i] = v * vol;
+        idx = (idx + 1) % n;
+      }
+      var src = c.createBufferSource(), g = c.createGain();
+      src.buffer = buf; src.connect(g); g.connect(this.out());
+      src.start(c.currentTime + (when || 0));
+      (this.active = this.active || []).push(src);
+      return { g: g, c: c };
+    } catch (e) { return null; }
+  }
+
+  stopSound() {
+    (this.active || []).forEach(function (src) { try { src.stop(); } catch (e) {} });
+    this.active = [];
+    (this.songTimers || []).forEach(function (t) { clearTimeout(t); });
+    this.songTimers = [];
+  }
+
+  drone(freq, dur, when, cut) {
+    if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } }
+    var sb = this.getBuf('gaidaMid');
+    if (sb) {
+      try {
+        var cc = this.ctx, mm = this.raw.gaidaMid, s0 = cc.currentTime + when, ds = cc.createBufferSource(), lf = cc.createBiquadFilter(), dg = cc.createGain();
+        ds.buffer = sb; ds.loop = true; ds.loopStart = mm.loopStart; ds.loopEnd = mm.loopEnd; ds.playbackRate.value = freq / mm.base;
+        lf.type = 'lowpass'; lf.frequency.value = 900;
+        dg.gain.setValueAtTime(0.0001, s0); dg.gain.exponentialRampToValueAtTime(0.12, s0 + 0.4);
+        dg.gain.setValueAtTime(0.12, Math.max(s0 + 0.41, s0 + dur - (cut ? 0.04 : 0.5)));
+        dg.gain.exponentialRampToValueAtTime(0.0001, s0 + dur);
+        ds.connect(lf); lf.connect(dg); dg.connect(this.out());
+        ds.start(s0); ds.stop(s0 + dur + 0.05);
+        (this.active = this.active || []).push(ds);
+        return;
+      } catch (e) {}
+    }
+    try {
+      var c = this.ctx || (this.ctx = new (window.AudioContext || window.webkitAudioContext)());
+      var t0 = c.currentTime + when, o = c.createOscillator(), o2 = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), g2 = c.createGain();
+      o.type = 'sawtooth'; o.frequency.value = freq; o2.type = 'sawtooth'; o2.frequency.value = freq * 2;
+      g2.gain.value = 0.35; f.type = 'lowpass'; f.frequency.value = 750;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.035, t0 + 0.4);
+      g.gain.setValueAtTime(0.035, Math.max(t0 + 0.26, t0 + dur - (cut ? 0.04 : 0.5)));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(this.out());
+      o.start(t0); o2.start(t0); o.stop(t0 + dur + 0.05); o2.stop(t0 + dur + 0.05);
+      (this.active = this.active || []).push(o, o2);
+    } catch (e) {}
+  }
+
+  playPhrase(i, offset, noDrone) { this.playP(PHRASES[i], offset, noDrone); }
+
+  componentDidMount() {
+    var self = this;
+    try { fetch('assets/instruments.json').then(function (r) { return r.json(); }).then(function (j) { self.raw = j; }).catch(function () {}); } catch (e) {}
+  }
+
+  getBuf(name) {
+    this.bufs = this.bufs || {};
+    if (this.bufs[name]) return this.bufs[name];
+    if (!this.raw || !this.raw[name] || !this.ctx) return null;
+    try {
+      var m = this.raw[name], bin = atob(m.pcm), n = bin.length / 2, b = this.ctx.createBuffer(1, n, m.sr), d = b.getChannelData(0);
+      for (var i = 0; i < n; i++) { var v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); d[i] = (v >= 32768 ? v - 65536 : v) / 32768; }
+      this.bufs[name] = b;
+      return b;
+    } catch (e) { return null; }
+  }
+
+  pick(inst, freq) {
+    if (!this.raw) return null;
+    var names = inst === 'gaida' ? ['gaidaLo', 'gaidaMid', 'gaidaHi'] : ['kavalD', 'kavalF', 'kavalA'], best = null, bd = 99, raw = this.raw;
+    names.forEach(function (n) { if (!raw[n]) return; var d = Math.abs(Math.log(freq / raw[n].base)); if (d < bd) { bd = d; best = n; } });
+    return best;
+  }
+
+  oct(inst, f) { return inst === 'gaida' ? (f < 250 ? f * 2 : f) : f * 2; }
+
+  sNote(inst, freq, dur, vol, when) {
+    try {
+      var c = this.ctx, name = this.pick(inst, freq), b = name && this.getBuf(name);
+      if (!b) return null;
+      var m = this.raw[name], src = c.createBufferSource(), g = c.createGain(), t0 = c.currentTime + when, att = inst === 'gaida' ? 0.02 : 0.06;
+      src.buffer = b; src.playbackRate.value = freq / m.base; src.loop = true; src.loopStart = m.loopStart; src.loopEnd = m.loopEnd;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + att);
+      g.gain.setValueAtTime(vol, t0 + Math.max(att + 0.01, dur - 0.05));
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur + 0.16);
+      src.connect(g); g.connect(this.out());
+      src.start(t0); src.stop(t0 + dur + 0.25);
+      (this.active = this.active || []).push(src);
+      return { g: g, c: c, vol: vol };
+    } catch (e) { return null; }
+  }
+
+  playP(p, offset, noDrone) {
+    if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; } }
+    if (this.ctx.state === 'suspended') { try { this.ctx.resume(); } catch (e) {} }
+    var t = offset || 0, self = this, len = p.notes.reduce(function (a, n) { return a + n[1]; }, 0) * p.beat;
+    var lastD = p.notes[p.notes.length - 1][1] * p.beat, inst = p.inst || 'kaval';
+    if (p.drone && !noDrone) this.drone(N[p.drone], p.cut ? len - lastD * 0.3 + 0.06 : len + 0.6, t, p.cut);
+    self.pluck(N[p.notes[0][0]], 1.6, 0.2, t);
+    p.notes.forEach(function (n, k) {
+      var d = n[1] * p.beat, o = n[2] || '', last = k === p.notes.length - 1, shift = 0;
+      var vol = o.indexOf('q') >= 0 ? 0.1 : (o.indexOf('a') >= 0 ? 0.4 : 0.3);
+      if (o.indexOf('g') >= 0) {
+        if (!self.sNote(inst, self.oct(inst, N[n[3]]), 0.07, vol * 0.8, t)) self.pluck(N[n[3]], 0.5, 0.16, t);
+        shift = 0.06;
+      }
+      var x = self.sNote(inst, self.oct(inst, N[n[0]]), Math.max(0.08, d - shift + 0.03), vol, t + shift);
+      if (!x) x = self.pluck(N[n[0]], Math.max(1.2, d + 1), vol, t + shift);
+      if (p.cut && last && x) {
+        try { var at = x.c.currentTime + t + shift + d * 0.7; x.g.gain.cancelScheduledValues(at); x.g.gain.setValueAtTime(x.vol || 1, at); x.g.gain.exponentialRampToValueAtTime(0.0001, at + 0.06); } catch (e) {}
+      }
+      if (o.indexOf('e') >= 0) { if (!self.sNote(inst, self.oct(inst, N[n[0]]), Math.min(d, 0.6), vol * 0.32, t + shift + 0.45)) self.pluck(N[n[0]], 1.4, 0.12, t + shift + 0.45); }
+      t += d;
+    });
+  }
+
+  componentWillUnmount() { this.stopSound(); }
+
+  go(i) {
+    this.stopSound();
+    if (this.state.songAt !== undefined && this.state.songAt !== null) this.setState({ songAt: null });
+    this.playPhrase(i, 0);
+    var played = this.state.played.slice();
+    played[i] = true;
+    this.setState({ screen: 'place', sel: i, played: played, sight: null, gal: 0 });
+  }
+
+  renderVals() {
+    var self = this;
+    var start = this.props.start || 'lyre';
+    var screen = this.state.screen || (start === 'sight' ? 'place' : start);
+    var ending = this.state.ending !== undefined ? this.state.ending : ((start === 'back' || start === 'forward') ? start : null);
+    var sightIdx = this.state.sight !== undefined ? this.state.sight : (start === 'sight' ? 0 : null);
+    var songAt = this.state.songAt;
+    var playing = songAt !== undefined && songAt !== null;
+    var sel = this.state.sel, played = this.state.played, looked = this.state.looked;
+    var lo = Math.log(146.83), hi = Math.log(440);
+    var cur = PLACES[sel];
+    var vbx = Math.min(Math.max(cur.x - VW / 2, 0), 600 - VW);
+    var vby = Math.min(Math.max(cur.y - VH / 2, 0), 400 - VH);
+    function px(x) { return ((x - vbx) / VW * 100) + '%'; }
+    function py(y) { return ((y - vby) / VH * 100) + '%'; }
+
+    var places = PLACES.map(function (p, i) {
+      var isSel = i === sel, on = played[i];
+      var pos = (Math.log(p.freq) - lo) / (hi - lo);
+      return {
+        num: i + 1, short: p.short, note: p.note,
+        go: function () { self.go(i); },
+        slx: (24 + i * 10.4) + '%',
+        strColor: songAt === i ? '#FFF8EE' : (on ? '#FBF1E3' : '#C9666C'),
+        strWidth: songAt === i ? '7px' : (on ? '4px' : '3px'),
+        pitchTop: (8 + (1 - pos) * 80) + '%',
+        pitchBg: on ? '#FBF1E3' : '#8E141B',
+        chipBg: screen === 'place' && isSel ? '#FBF1E3' : (on ? '#5E0F14' : 'transparent'),
+        chipColor: screen === 'place' && isSel ? '#8E141B' : '#FFF8EE',
+        roman: ['I', 'II', 'III', 'IV', 'V', 'VI'][i],
+        slx2: (31 + i * 7.6) + '%',
+        
+        nodeBg: isSel ? '#2A0709' : (on ? '#FBF1E3' : '#8E141B'),
+        nodeColor: isSel ? '#FFF8EE' : (on ? '#8E141B' : '#FBF1E3'),
+        nodeLabel: isSel ? '#FFD9B8' : '#F6DCD3',
+        ariaLabel: 'Струна ' + (i + 1) + ', нота ' + p.note + ': ' + p.name + ' — ' + p.mood
+      };
+    });
+    var others = PLACES.map(function (p, i) {
+      return { i: i, short: p.short, lx: px(p.x), ty: py(p.y), go: function () { self.go(i); }, ariaLabel: 'Перейти: ' + p.name };
+    }).filter(function (o) { return o.i !== sel; });
+    var sights = cur.sights.map(function (s, k) {
+      return { n: k + 1, name: s.name, text: s.text, more: s.more, tip: s.tip, side: s.side, icon: ICONS[s.icon], lx: px(s.x), ty: py(s.y), open: function () { self.setState({ sight: k }); }, aria: 'Подробнее: ' + s.name };
+    });
+    function seg(a) { return played[a] && played[a + 1] ? 1 : 0.45; }
+    function dash(a) { return played[a] && played[a + 1] ? 'none' : '2 9'; }
+    var count = played.filter(Boolean).length, done = count === 6;
+    var nextI = (sel + 1) % 6, prevI = (sel + 5) % 6;
+    return {
+      onLyre: screen === 'lyre' && !ending,
+      onEndBack: ending === 'back',
+      onEndFwd: ending === 'forward',
+      onPlace: screen === 'place' && !ending,
+      places: places,
+      cur: Object.assign({ num: sel + 1 }, cur, { icon: ICONS[cur.icon], roman: ['I', 'II', 'III', 'IV', 'V', 'VI'][sel] }),
+      traits: cur.traits.map(function (t) { return { text: t }; }),
+      sights: sights,
+      others: others,
+      mapLabels: LABELS.map(function (l) { return { text: l.text, lx: px(l.x), ty: py(l.y) }; }),
+      vb: vbx + ' ' + vby + ' ' + VW + ' ' + VH,
+      mainLx: px(cur.x), mainTy: py(cur.y),
+      vbx: vbx, vby: vby,
+      mountainsD: MOUNTAINS_D,
+      mtTri: MT_PARTS.tri, mtTrees: MT_PARTS.trees, mtDots: MT_PARTS.dots, gridD: GRID_D, borderD: BORDER_D,
+      curMusic: PHRASES[sel].music,
+      gs: (function () { var G = GALLERY[sel], gi = Math.min(self.state.gal || 0, G.length - 1); return { n: gi + 1, total: G.length, name: G[gi].name, caption: G[gi].caption, icon: ICONS[G[gi].icon] }; })(),
+      galDots: GALLERY[sel].map(function (g, k) { var gi = Math.min(self.state.gal || 0, GALLERY[sel].length - 1); return { bg: k === gi ? '#FBF1E3' : '#C9666C', pick: function () { self.setState({ gal: k }); }, aria: 'Фото ' + (k + 1) + ': ' + g.name }; }),
+      galPrev: function () { var L = GALLERY[sel].length; self.setState({ gal: ((self.state.gal || 0) + L - 1) % L }); },
+      galNext: function () { var L = GALLERY[sel].length; self.setState({ gal: ((self.state.gal || 0) + 1) % L }); },
+      sightOpen: !ending && screen === 'place' && sightIdx !== null && sightIdx < sights.length,
+      sd: sights[sightIdx || 0] || {},
+      sightsCount: sights.length,
+      hasOtherSight: sights.length > 1,
+      nextSightName: sights.length > 1 ? sights[((sightIdx || 0) + 1) % sights.length].name : '',
+      nextSight: function () { self.setState({ sight: ((sightIdx || 0) + 1) % sights.length }); },
+      closeSight: function () { self.setState({ sight: null }); },
+      riverLabels: RIVER_LABELS.map(function (l) { return { text: l.text, lx: px(l.x), ty: py(l.y) }; }),
+      seg1: seg(0), seg2: seg(1), seg3: seg(2), seg4: seg(3), seg5: seg(4),
+      dash1: dash(0), dash2: dash(1), dash3: dash(2), dash4: dash(3), dash5: dash(4),
+      nextName: PLACES[nextI].short,
+      prevName: PLACES[prevI].short,
+      playedCount: count,
+      notDone: !done,
+      showWalk: done && !looked,
+      looked: done && looked,
+      toLyre: function () { self.setState({ screen: 'lyre' }); },
+      goNext: function () { self.go(nextI); },
+      goPrev: function () { self.go(prevI); },
+      songLabel: playing ? 'Остановить' : 'Послушать всю песню',
+      songIcon: playing ? 'M4 3h3v10H4zM9 3h3v10H9z' : 'M4 2.5v11l9-5.5z',
+      songBtnBg: playing ? '#FBF1E3' : 'transparent',
+      songBtnColor: playing ? '#8E141B' : '#FBF1E3',
+      playSong: function () {
+        self.stopSound();
+        if (playing) { self.setState({ songAt: null }); return; }
+        var t = 0.1, total = 0;
+        PHRASES.forEach(function (_, i) { total += phraseLen(i) + 0.18; });
+        var lastP = PHRASES[5], lastD = lastP.notes[lastP.notes.length - 1][1] * lastP.beat;
+        self.drone(N.D3, total - lastD * 0.3 - 0.1, 0.1, true);
+        PHRASES.forEach(function (_, i) {
+          self.playPhrase(i, t, true);
+          (function (k, at) { self.songTimers.push(setTimeout(function () { self.setState({ songAt: k }); }, at * 1000)); })(i, t);
+          t += phraseLen(i) + 0.18;
+        });
+        self.songTimers.push(setTimeout(function () { self.setState({ songAt: null }); }, (t + 1) * 1000));
+      },
+      lookBack: function () { self.stopSound(); self.playP(LAMENT, 0); self.setState({ ending: 'back', looked: true }); },
+      goForward: function () { self.stopSound(); self.playP(JOY, 0); self.setState({ ending: 'forward', looked: true }); },
+      endToLyre: function () { self.stopSound(); self.setState({ ending: null, looked: false, screen: 'lyre' }); },
+      reset: function () {
+        self.setState({ screen: 'lyre', sel: 0, played: [false, false, false, false, false, false], looked: false, ending: null });
+      }
+    };
+  }
+}
+
+// ---- Запуск ----
+root = document.getElementById('app');
+tpl = document.getElementById('app-template');
+comp = new Component({ start: 'lyre' });
+render();
+if (comp.componentDidMount) comp.componentDidMount();
+
+</script>
+</body>
+</html>
