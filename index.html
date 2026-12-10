@@ -160,7 +160,7 @@ body{margin:0}
 К лире
 </button>
 <sc-for list="{{places}}" as="item" hint-placeholder-count="6">
-<button onClick="{{item.go}}" aria-label="{{item.ariaLabel}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 6px 12px; border: none; border-radius: 0; background: {{item.chipBg}}; color: {{item.chipColor}}; font-family: inherit; text-align: left; cursor: pointer">
+<button onClick="{{item.go}}" aria-label="{{item.ariaLabel}}" aria-current="{{item.curAttr}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 6px 12px; border: none; border-radius: 0; background: {{item.chipBg}}; color: {{item.chipColor}}; font-family: inherit; text-align: left; cursor: pointer">
 <span style="flex: none; width: 34px; font-family: 'Ruslan Display', serif; font-size: 20px">{{item.roman}}</span>
 <span style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 800">{{item.short}}</span></span>
 </button>
@@ -354,7 +354,17 @@ function renderNode(node, scope, out) {
 function render() {
   var vals = comp.renderVals(), frag = document.createDocumentFragment(), nodes = tpl.content.childNodes;
   for (var i = 0; i < nodes.length; i++) renderNode(nodes[i], vals, frag);
+  var keep = [].map.call(root.querySelectorAll('.side'), function (el) { return el.scrollLeft; });
   root.replaceChildren(frag);
+  [].forEach.call(root.querySelectorAll('.side'), function (el, k) {
+    if (keep[k] != null) el.scrollLeft = keep[k];
+    var a = el.querySelector('[aria-current="page"]');
+    if (a && el.scrollWidth > el.clientWidth + 2) {
+      var delta = a.getBoundingClientRect().left - el.getBoundingClientRect().left;
+      var target = el.scrollLeft + delta - (el.clientWidth - a.offsetWidth) / 2;
+      try { el.scrollTo({ left: target, behavior: 'smooth' }); } catch (e) { el.scrollLeft = target; }
+    }
+  });
 }
 
 var PLACES = [
@@ -725,6 +735,7 @@ class Component extends DCLogic {
         pitchBg: on ? '#FBF1E3' : '#8E141B',
         chipBg: screen === 'place' && isSel ? '#FBF1E3' : (on ? '#5E0F14' : 'transparent'),
         chipColor: screen === 'place' && isSel ? '#8E141B' : '#FFF8EE',
+        curAttr: isSel ? 'page' : 'false',
         roman: ['I', 'II', 'III', 'IV', 'V', 'VI'][i],
         slx2: (31 + i * 7.6) + '%',
         
