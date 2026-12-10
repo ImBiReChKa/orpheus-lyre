@@ -112,7 +112,6 @@ body{margin:0}
 <div style="text-align: center">
 <p style="margin: 0 0 10px; font-size: 14px; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase; color: #FFD9B8">Другой финал · выбор: не оглядываться</p>
 <h1 style="margin: 0; font-family: 'Ruslan Display', serif; font-weight: 400; font-size: 64px; line-height: 1; color: #FBF1E3">Он не оглянулся</h1>
-<p style="margin: 12px 0 0; font-size: 15px; color: #F6DCD3">Так миф не заканчивается — это наш вариант продолжения.</p>
 </div>
 <div style="border: 4px solid #FBF1E3; border-radius: 0; overflow: hidden"><img src="assets/orpheus-walks-on.svg" alt="Эвридика и Орфей с лирой идут, держась за руки: он ведёт её вперёд, не оглядываясь" style="display: block; width: 100%; height: auto"></div>
 <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
@@ -141,11 +140,10 @@ body{margin:0}
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
 К лире
 </button>
-<p style="margin: 0 0 4px; font-size: 12px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #FFD9B8">Главы мифа</p>
 <sc-for list="{{places}}" as="item" hint-placeholder-count="6">
 <button onClick="{{item.go}}" aria-label="{{item.ariaLabel}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 6px 12px; border: none; border-radius: 0; background: {{item.chipBg}}; color: {{item.chipColor}}; font-family: inherit; text-align: left; cursor: pointer">
 <span style="flex: none; width: 34px; font-family: 'Ruslan Display', serif; font-size: 20px">{{item.roman}}</span>
-<span style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 800">{{item.short}}</span><span style="font-size: 13px; opacity: 0.85">нота {{item.note}}</span></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 800">{{item.short}}</span></span>
 </button>
 </sc-for>
 </nav>
