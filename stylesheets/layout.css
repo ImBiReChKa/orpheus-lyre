@@ -25,3 +25,8 @@
 
 /* орнаменты по сторонам заголовка — по центру заглавных букв */
 .h1orn { position: relative; top: -11px; }
+
+/* кнопки только для телефона / только для десктопа */
+.deskonly { }
+@media (max-width: 700px) { .deskonly { display: none !important; } }
+@media (min-width: 701px) { .mobonly { display: none !important; } }
