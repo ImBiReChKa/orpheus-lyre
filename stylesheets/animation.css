@@ -19,3 +19,6 @@
 @media (prefers-reduced-motion: reduce) { .str-pluck .strline, .str-ring .strline, .str-pluck .strlens, .str-ring .strlens { animation: none; } }
 
 @keyframes vPulse{from{transform:scale(.7);opacity:.9}to{transform:scale(1.9);opacity:0}}
+
+@keyframes pxPing { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mpulse { animation: none !important; opacity: 0; } }

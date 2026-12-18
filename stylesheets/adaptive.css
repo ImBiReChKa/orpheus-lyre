@@ -10,13 +10,13 @@
 
 @media (max-width: 700px) {
   .mini, .compass, .reglab, .rivlab, .olab, .slab { display: none !important; }
-  .smk { width: 28px !important; height: 28px !important; border-width: 1.5px !important; }
-  .smk svg { width: 15px; height: 15px; }
+  .smk { width: 28px !important; height: 28px !important; border-width: 2px !important; box-shadow: 2px 2px 0 #2A0709 !important; }
+  .smk img { width: 18px; height: 18px; }
   .omk { width: 30px !important; height: 30px !important; }
-  .omk > span:first-child { width: 8px !important; height: 8px !important; border-width: 2px !important; }
-  .mpulse { width: 32px !important; height: 32px !important; margin: -16px 0 0 -16px !important; border-width: 2px !important; }
-  .mdot { width: 16px !important; height: 16px !important; border-width: 3px !important; }
-  .mlab { font-size: 18px !important; padding: 0 8px !important; transform: translate(-50%, calc(-100% - 14px)) !important; }
+  .omk .pxring { width: 14px; height: 14px; }
+  .mpulse { width: 34px !important; height: 34px !important; margin: -17px 0 0 -17px !important; border-width: 3px !important; }
+  .mdot { width: 22px !important; height: 22px !important; }
+  .mlab { font-size: 10px !important; padding: 5px 6px 4px !important; border-width: 2px !important; transform: translate(-50%, calc(-100% - 16px)) !important; }
   h1 { font-size: 34px !important; overflow-wrap: anywhere; }
   .placewrap { flex-direction: column !important; flex-wrap: nowrap !important; }
   .placemain { display: contents !important; }
@@ -27,4 +27,8 @@
   .phead { order: 3; margin: 22px 16px 0; }
   .pgal { order: 4; margin: 26px 16px 0; }
   .prow { order: 5; margin: 26px 16px 32px; }
+}
+
+@media (max-width: 700px) {
+  .h1orn { top: -3px; }
 }

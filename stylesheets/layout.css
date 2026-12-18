@@ -13,3 +13,15 @@
 .sbtn:hover .sarr, .sbtn:focus-visible .sarr { background: #8E141B !important; color: #FBF1E3 !important; }
 
 .sbtn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #2A0709; }
+
+/* Пиксельная карта */
+.pxfont { font-family: "Press Start 2P", monospace; font-weight: 400; }
+.pxmap .smk:hover, .pxmap .smk:focus-visible { background: #F5C04A !important; }
+.pxmap .omk:hover .pxring path:last-child, .pxmap .omk:focus-visible .pxring path:last-child { fill: #F5C04A; }
+
+/* Карта в стиле линейной иллюстрации */
+.vmap .pin:hover .pinbody, .vmap .pin:focus-visible .pinbody { fill: #E0343E; }
+.vmap .omk:hover .odot, .vmap .omk:focus-visible .odot { background: #F5C04A !important; }
+
+/* орнаменты по сторонам заголовка — по центру заглавных букв */
+.h1orn { position: relative; top: -11px; }
