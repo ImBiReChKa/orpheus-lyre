@@ -30,3 +30,4 @@
 .deskonly { }
 @media (max-width: 700px) { .deskonly { display: none !important; } }
 @media (min-width: 701px) { .mobonly { display: none !important; } }
+.gone { display: none !important; }
