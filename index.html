@@ -1196,7 +1196,7 @@ class Component extends DCLogic {
       seg1: seg(0), seg2: seg(1), seg3: seg(2), seg4: seg(3), seg5: seg(4),
       dash1: dash(0), dash2: dash(1), dash3: dash(2), dash4: dash(3), dash5: dash(4),
       nextName: PLACES[nextI].short,
-      nextCls: (played.filter(Boolean).length === 6) ? 'mobonly' : '',
+      nextCls: (played.filter(Boolean).length === 6) ? 'gone' : '',
       prevName: PLACES[prevI].short,
       playedCount: count,
       routeNotes: self.state.played.map(function (v) { return { c: v ? '#F5C04A' : 'rgba(251,241,227,0.28)', cls: v ? 'rnote on' : 'rnote' }; }),
